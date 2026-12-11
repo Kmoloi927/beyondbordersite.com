@@ -8,7 +8,7 @@
                     <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
                         <div class="tg-footer-widget mb-40">
                             <div class="tg-footer-logo mb-20">
-                                <a href="{{ route('home') }}"><img src="{{ asset($general_setting->footer_logo) }}" alt=""></a>
+                                <a href="{{ route('home') }}"><img src="{{ asset($general_setting->footer_logo ?: 'uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders Travel Agency" style="max-height:52px;width:auto;"></a>
                             </div>
                             <p class="mb-20">{{ $footer->about_us }}</p>
                             <div class="tg-footer-form mb-30">

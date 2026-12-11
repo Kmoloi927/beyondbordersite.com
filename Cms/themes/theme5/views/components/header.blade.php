@@ -49,10 +49,10 @@
             <div class="row align-items-center">
                 <div class="col-lg-3 col-5">
                     <div class="logo">
-                        <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset($general_setting->logo) }}"
-                                alt="Logo"></a>
+                        <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset($general_setting->logo ?: 'uploads/brand/logo-agency-white.png') }}"
+                                alt="Beyond Borders Travel Agency" style="max-height:48px;width:auto;"></a>
                         <a class="logo-2 d-none" href="{{ route('home') }}"><img
-                                src="{{ asset($general_setting->secondary_logo) }}" alt="Logo"></a>
+                                src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency" style="max-height:48px;width:auto;"></a>
                     </div>
                 </div>
                 <div class="col-lg-9 col-7">

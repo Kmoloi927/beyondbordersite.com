@@ -8,7 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Favicon Icon -->
-    <link rel="shortcut icon" href="{{ asset($general_setting->favicon) }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset($general_setting->favicon ?: 'uploads/brand/favicon.png') }}" type="image/x-icon">
+    @include('partials.pwa_head')
     <!-- Site Title -->
     @yield('title')
 
