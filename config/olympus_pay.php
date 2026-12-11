@@ -3,24 +3,27 @@
 return [
     /*
      * Section 18 Pre-Production Gate:
-     * Keep false until Olympus Pay regulatory, safeguarding, and contractual sign-offs are complete.
+     * Keep false until NBFIRA / Bank of Botswana licence & Olympus Pay live sign-offs are complete.
+     * In local/staging with olp_test_ keys, set OLYMPUS_PAY_ENABLED=true to run the sandbox test suite.
      */
     'enabled' => (bool) env('OLYMPUS_PAY_ENABLED', false),
 
-    'environment' => env('OLYMPUS_PAY_ENV', 'sandbox'),
+    'base_url' => rtrim((string) env('OLYMPUS_API_BASE', 'https://merchant.olympuspay.co/api/v1'), '/'),
 
-    'base_url' => rtrim((string) env('OLYMPUS_PAY_BASE_URL', ''), '/'),
+    'api_version' => (string) env('OLYMPUS_API_VERSION', '2026-11-20'),
 
-    'api_key' => env('OLYMPUS_PAY_API_KEY'),
-    'api_secret' => env('OLYMPUS_PAY_API_SECRET'),
-    'webhook_secret' => env('OLYMPUS_PAY_WEBHOOK_SECRET'),
+    // Primary server-side key (olp_test_... for sandbox, olp_live_... for production)
+    'api_key' => env('OLYMPUS_API_KEY'),
+
+    // Dedicated read-only key (balances:read, ledger:read, wallets:read) for mirror sync jobs
+    'mirror_key' => env('OLYMPUS_MIRROR_KEY', env('OLYMPUS_API_KEY')),
+
+    // Endpoint signing secret (whsec_...) returned once on POST /webhooks
+    'webhook_secret' => env('OLYMPUS_WEBHOOK_SECRET'),
+
+    'webhook_tolerance_seconds' => (int) env('OLYMPUS_WEBHOOK_TOLERANCE', 300),
+    'webhook_max_bytes' => 262144, // 256 KB max per Olympus Pay spec
 
     'timeout_seconds' => (int) env('OLYMPUS_PAY_TIMEOUT', 15),
-
-    // Optional Mutual TLS (mTLS) client certificate paths when supported by Olympus Pay
-    'mtls_cert' => env('OLYMPUS_PAY_MTLS_CERT'),
-    'mtls_key' => env('OLYMPUS_PAY_MTLS_KEY'),
-
-    // Maximum age (seconds) for a cached balance snapshot displayed in the PWA
-    'balance_cache_ttl' => (int) env('OLYMPUS_PAY_BALANCE_CACHE_TTL', 10),
+    'default_currency' => strtoupper((string) env('OLYMPUS_DEFAULT_CURRENCY', 'BWP')),
 ];
