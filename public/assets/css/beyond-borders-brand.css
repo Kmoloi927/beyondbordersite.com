@@ -1,0 +1,43 @@
+/* Beyond Borders Travel Agency — Brand Design Tokens & PWA Enhancements */
+:root {
+  --bb-primary: #2D2677;
+  --bb-primary-dark: #1E1954;
+  --bb-primary-light: #43399B;
+  --bb-sky: #4CAEE3;
+  --bb-magenta: #D62884;
+  --bb-amber: #F58220;
+  --bb-surface: #FFFFFF;
+  --bb-surface-muted: #F6F7FB;
+  --bb-text: #1B1D2A;
+  --bb-text-muted: #5A6075;
+  --tg-theme-primary: #2D2677;
+  --tg-theme-secondary: #4CAEE3;
+}
+
+.bb-logo-light-bg {
+  content: url('/uploads/brand/logo-agency-color.png');
+  max-height: 48px;
+  width: auto;
+}
+
+.bb-logo-dark-bg {
+  content: url('/uploads/brand/logo-agency-white.png');
+  max-height: 48px;
+  width: auto;
+}
+
+.bb-btn-primary {
+  background-color: var(--bb-primary);
+  color: #ffffff;
+  border: 1px solid var(--bb-primary);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bb-btn-primary:hover {
+  background-color: var(--bb-primary-dark);
+  color: #ffffff;
+}
+
+.bb-accent-gradient {
+  background: linear-gradient(135deg, var(--bb-primary) 0%, var(--bb-sky) 55%, var(--bb-magenta) 100%);
+}

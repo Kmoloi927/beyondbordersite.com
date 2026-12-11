@@ -1,0 +1,61 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: beyond-borders-app
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - bb-net
+
+  mysql:
+    image: mysql:8.0
+    container_name: beyond-borders-mysql
+    environment:
+      MYSQL_DATABASE: beyond_borders_db
+      MYSQL_USER: beyond_borders
+      MYSQL_PASSWORD: change_me_local_dev_only
+      MYSQL_ROOT_PASSWORD: root_local_dev_only
+    ports:
+      - "3307:3306"
+    volumes:
+      - bb_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bb-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: beyond-borders-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - bb-net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: beyond-borders-mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - bb-net
+
+volumes:
+  bb_mysql_data:
+
+networks:
+  bb-net:
+    driver: bridge
