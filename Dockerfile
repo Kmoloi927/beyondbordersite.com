@@ -36,7 +36,9 @@ WORKDIR /var/www/html
 COPY . /var/www/html
 COPY --from=frontend /app/public/build /var/www/html/public/build
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
+RUN rm -f bootstrap/cache/*.php \
+    && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
+    && APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan package:discover --ansi \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache /run/nginx \
     && chown -R www-data:www-data storage bootstrap/cache
 
