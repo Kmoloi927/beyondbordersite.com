@@ -8,21 +8,24 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HtmlSpecialchars
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
-     */
+    private const EXCLUDED_KEYS = [
+        'password',
+        'password_confirmation',
+        'current_password',
+        '_token',
+    ];
+
     public function handle(Request $request, Closure $next): Response
     {
-        $input = array_filter($request->all());
+        $input = array_filter($request->all(), fn ($v) => $v !== null && $v !== '');
 
-        array_walk_recursive($input, function (&$input) {
-            $input = htmlspecialchars($input, ENT_QUOTES);
+        array_walk_recursive($input, function (&$value, $key) {
+            if (is_string($value) && !in_array($key, self::EXCLUDED_KEYS, true)) {
+                $value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+            }
         });
 
         $request->merge($input);
-
 
         return $next($request);
     }
