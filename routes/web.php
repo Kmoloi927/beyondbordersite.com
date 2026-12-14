@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\BeyondBordersController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Admin\UserController;
 
@@ -62,6 +63,9 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
 
     Auth::routes();
 
+    Route::get('/join', [BeyondBordersController::class, 'joinQr'])->name('beyondborders.join');
+    Route::get('/corporate-portal', [BeyondBordersController::class, 'corporatePortal'])->name('beyondborders.corporate');
+
     Route::get('/login', function () {
         return redirect()->route('user.login');
     });
@@ -118,6 +122,14 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
             Route::delete('/confirm-account-delete', [UserProfileController::class, 'confirm_account_delete'])->name('confirm-account-delete');
 
 
+            // Beyond Borders Member Wallets, eKYC, Invoices & QR Refer & Earn
+            Route::get('/wallets/deposit', [BeyondBordersController::class, 'depositWallet'])->name('wallets.deposit');
+            Route::get('/wallets/rewards', [BeyondBordersController::class, 'rewardsWallet'])->name('wallets.rewards');
+            Route::get('/wallets/travel-card', [BeyondBordersController::class, 'travelCardWallet'])->name('wallets.travel-card');
+            Route::get('/invoices', [BeyondBordersController::class, 'memberInvoices'])->name('invoices');
+            Route::get('/refer-earn', [BeyondBordersController::class, 'referAndEarn'])->name('refer-earn');
+            Route::get('/ekyc', [BeyondBordersController::class, 'memberEkyc'])->name('ekyc');
+
             // orders
             Route::get('/orders', [OrderController::class, 'orders'])->name('orders');
             Route::get('/order/details/{order_id}', [OrderController::class, 'order_show'])->name('order_show');
@@ -131,6 +143,10 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
         Route::group(['middleware' => ['auth:web', 'CheckAgency']], function () {
 
             Route::get('/dashboard', [AgencyProfileController::class, 'dashboard'])->name('dashboard');
+            Route::get('/access-system', [BeyondBordersController::class, 'merchantAccessSystem'])->name('access-system');
+            Route::get('/invoices', [BeyondBordersController::class, 'merchantInvoices'])->name('invoices');
+            Route::get('/settlements', [BeyondBordersController::class, 'merchantSettlements'])->name('settlements');
+            Route::get('/payouts', [BeyondBordersController::class, 'merchantPayouts'])->name('payouts');
 
             Route::get('/edit-profile', [AgencyProfileController::class, 'edit_profile'])->name('edit-profile');
             Route::put('/update-profile', [AgencyProfileController::class, 'update_profile'])->name('update-profile');

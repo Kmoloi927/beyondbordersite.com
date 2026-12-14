@@ -26,6 +26,13 @@
                         <span class="menu-bar__name">{{ __('translate.Dashboard') }}</span></span></a>
             </li>
 
+            <li class="{{ Route::is('user.ekyc') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.ekyc') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-id-card"></i></span><span class="menu-bar__name">My Profile &amp; eKYC</span></span></a></li>
+            <li class="{{ Route::is('user.wallets.deposit') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.wallets.deposit') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-wallet"></i></span><span class="menu-bar__name">Deposit Wallet</span></span></a></li>
+            <li class="{{ Route::is('user.invoices') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.invoices') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-file-invoice"></i></span><span class="menu-bar__name">Invoices</span></span></a></li>
+            <li class="{{ Route::is('user.wallets.rewards') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.wallets.rewards') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-gift"></i></span><span class="menu-bar__name">Rewards Wallet</span></span></a></li>
+            <li class="{{ Route::is('user.wallets.travel-card') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.wallets.travel-card') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-credit-card"></i></span><span class="menu-bar__name">Travel Card Wallet</span></span></a></li>
+            <li class="{{ Route::is('user.refer-earn') ? 'active' : '' }}"><a class="collapsed" href="{{ route('user.refer-earn') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-qrcode"></i></span><span class="menu-bar__name">Refer &amp; Earn (QR)</span></span></a></li>
+
             <li class="{{ Route::is('user.orders') || Route::is('user.order_show') ? 'active' : '' }}"><a
                     class="collapsed" href="{{ route('user.orders') }}"><span class="menu-bar__text">
                         <span class="crancy-menu-icon crancy-svg-icon__v1">

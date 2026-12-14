@@ -25,6 +25,11 @@
                         <span class="menu-bar__name">{{ __('translate.Dashboard') }}</span></span></a>
             </li>
 
+            <li class="{{ Route::is('agency.access-system') ? 'active' : '' }}"><a class="collapsed" href="{{ route('agency.access-system') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-qrcode"></i></span><span class="menu-bar__name">Access System (QR / Pay)</span></span></a></li>
+            <li class="{{ Route::is('agency.invoices') ? 'active' : '' }}"><a class="collapsed" href="{{ route('agency.invoices') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-file-upload"></i></span><span class="menu-bar__name">Upload Invoice</span></span></a></li>
+            <li class="{{ Route::is('agency.settlements') ? 'active' : '' }}"><a class="collapsed" href="{{ route('agency.settlements') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-handshake"></i></span><span class="menu-bar__name">Settlements</span></span></a></li>
+            <li class="{{ Route::is('agency.payouts') ? 'active' : '' }}"><a class="collapsed" href="{{ route('agency.payouts') }}"><span class="menu-bar__text"><span class="crancy-menu-icon crancy-svg-icon__v1"><i class="fas fa-money-bill-wave"></i></span><span class="menu-bar__name">Payouts</span></span></a></li>
+
 
             @include('tourbooking::agency.sidebar')
 
