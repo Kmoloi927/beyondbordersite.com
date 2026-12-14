@@ -47,7 +47,7 @@
     <div class="tg-header__area tg-header-lg-space z-index-999 tg-transparent" id="header-sticky">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-3 col-5">
+                <div class="col-xl-2 col-lg-3 col-5">
                     <div class="logo">
                         <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset($general_setting->logo ?: 'uploads/brand/logo-agency-white.png') }}"
                                 alt="Beyond Borders Travel Agency"></a>
@@ -55,7 +55,7 @@
                                 src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency"></a>
                     </div>
                 </div>
-                <div class="col-lg-9 col-7">
+                <div class="col-xl-10 col-lg-9 col-7">
                     <div class="tgmenu__wrap tg-menu-3-wrap d-flex align-items-center justify-content-end">
                         <nav class="tgmenu__nav">
                             <div class="tgmenu__navbar-wrap tgmenu__main-menu d-none d-xl-flex">

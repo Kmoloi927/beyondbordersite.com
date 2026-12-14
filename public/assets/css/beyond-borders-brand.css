@@ -14,25 +14,26 @@
   --tg-theme-secondary: #4CAEE3;
 }
 
-/* Enlarged Beyond Borders Logos (200% scale for transparent-padded brand PNGs) */
+/* Enlarged Beyond Borders Logos (trimmed PNGs: 88px height = ~220px untrimmed equivalent) */
 header .logo img,
 .tg-header__area .logo img,
 .logo a img {
-  height: 115px !important;
-  max-height: 115px !important;
+  height: 82px !important;
+  max-height: 82px !important;
+  max-width: 195px !important;
   width: auto !important;
   object-fit: contain;
 }
 
 .tg-header__area.header-sticky .logo img {
-  height: 92px !important;
-  max-height: 92px !important;
+  height: 68px !important;
+  max-height: 68px !important;
 }
 
 footer .tg-footer-logo img,
 .tg-footer-logo a img {
-  height: 135px !important;
-  max-height: 135px !important;
+  height: 110px !important;
+  max-height: 110px !important;
   width: auto !important;
   object-fit: contain;
 }
@@ -103,7 +104,7 @@ footer .tg-footer-logo img,
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 16px !important;
+  gap: 18px !important;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
@@ -115,13 +116,16 @@ footer .tg-footer-logo img,
   flex-shrink: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+  position: relative !important;
 }
 
 .tg-header__area .tgmenu__navbar-wrap > ul#main-nav > li > a {
+  display: inline-block !important;
   white-space: nowrap !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
   padding: 26px 4px !important;
+  margin: 0 !important;
   line-height: 1.2 !important;
   letter-spacing: 0 !important;
 }

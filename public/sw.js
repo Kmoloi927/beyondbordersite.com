@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beyond-borders-static-v1';
+const CACHE_NAME = 'beyond-borders-static-v2';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
 ];
@@ -23,20 +23,21 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Never cache non-GET requests, API calls, wallet/auth/admin routes
+  // Never cache non-GET requests, API calls, wallet/auth/admin routes, or CSS/JS during active updates
   if (
     request.method !== 'GET' ||
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/admin') ||
     url.pathname.startsWith('/user') ||
     url.pathname.startsWith('/agency') ||
-    url.pathname.startsWith('/wallet')
+    url.pathname.startsWith('/wallet') ||
+    /\.(css|js)$/i.test(url.pathname)
   ) {
     return;
   }
 
-  // Cache-First for static assets; Network-First for pages
-  if (/\.(css|js|png|jpg|jpeg|webp|svg|woff2?)$/i.test(url.pathname)) {
+  // Cache-First only for immutable images/fonts
+  if (/\.(png|jpg|jpeg|webp|svg|woff2?)$/i.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((res) => {
         if (res.ok) {

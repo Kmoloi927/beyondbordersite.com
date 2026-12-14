@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="{{ asset('global/toastr/toastr.min.css') }}">
 
     @stack('style_section')
+    <link rel="stylesheet" href="{{ asset('assets/css/beyond-borders-brand.css') }}?v={{ filemtime(public_path('assets/css/beyond-borders-brand.css')) }}">
 
     <style>
         @media (max-width: 600px) {
