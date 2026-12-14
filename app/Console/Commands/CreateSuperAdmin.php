@@ -48,8 +48,9 @@ class CreateSuperAdmin extends Command
             return self::FAILURE;
         }
 
-        $admin = Admin::firstOrNew(['email' => $email]);
+        $admin = Admin::where('email', $email)->first() ?? new Admin();
         $isNew = !$admin->exists;
+        $admin->email = $email;
         $admin->name = $name;
         $admin->status = 'enable';
         $admin->admin_type = 'super_admin';

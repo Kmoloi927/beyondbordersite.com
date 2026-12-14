@@ -74,9 +74,10 @@ class BeyondBordersBrandingSeeder extends Seeder
                 ->delete();
         }
 
-        // 4. Update footer contact details & social links
+        // 4. Update footer contact details & social links (matching actual table columns)
         if (Schema::hasTable('footers')) {
-            DB::table('footers')->update([
+            $footerCols = Schema::getColumnListing('footers');
+            $footerData = array_intersect_key([
                 'about_us' => 'Travel Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards. Reg: BW000660606.',
                 'address' => 'Itowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone, Botswana',
                 'phone' => '+26774412898',
@@ -85,7 +86,25 @@ class BeyondBordersBrandingSeeder extends Seeder
                 'instagram' => 'https://www.instagram.com/beyondborderstravela/',
                 'copyright' => '© ' . date('Y') . ' Beyond Borders Travel Agency PTY LTD (BW000660606). All Rights Reserved.',
                 'updated_at' => now(),
-            ]);
+            ], array_flip($footerCols));
+
+            if (!empty($footerData)) {
+                DB::table('footers')->update($footerData);
+            }
+        }
+
+        if (Schema::hasTable('footer_translations')) {
+            $ftCols = Schema::getColumnListing('footer_translations');
+            $ftData = array_intersect_key([
+                'about_us' => 'Travel Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards. Reg: BW000660606.',
+                'address' => 'Itowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone, Botswana',
+                'copyright' => '© ' . date('Y') . ' Beyond Borders Travel Agency PTY LTD (BW000660606). All Rights Reserved.',
+                'updated_at' => now(),
+            ], array_flip($ftCols));
+
+            if (!empty($ftData)) {
+                DB::table('footer_translations')->update($ftData);
+            }
         }
     }
 }
