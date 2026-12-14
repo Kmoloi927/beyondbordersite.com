@@ -50,9 +50,9 @@
                 <div class="col-lg-3 col-5">
                     <div class="logo">
                         <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset($general_setting->logo ?: 'uploads/brand/logo-agency-white.png') }}"
-                                alt="Beyond Borders Travel Agency" style="max-height:48px;width:auto;"></a>
+                                alt="Beyond Borders Travel Agency"></a>
                         <a class="logo-2 d-none" href="{{ route('home') }}"><img
-                                src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency" style="max-height:48px;width:auto;"></a>
+                                src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency"></a>
                     </div>
                 </div>
                 <div class="col-lg-9 col-7">

@@ -14,15 +14,53 @@
   --tg-theme-secondary: #4CAEE3;
 }
 
+/* Enlarged Beyond Borders Logos (200% scale for transparent-padded brand PNGs) */
+header .logo img,
+.tg-header__area .logo img,
+.logo a img {
+  height: 115px !important;
+  max-height: 115px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+
+.tg-header__area.header-sticky .logo img {
+  height: 92px !important;
+  max-height: 92px !important;
+}
+
+footer .tg-footer-logo img,
+.tg-footer-logo a img {
+  height: 135px !important;
+  max-height: 135px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  header .logo img,
+  .tg-header__area .logo img,
+  .logo a img {
+    height: 78px !important;
+    max-height: 78px !important;
+  }
+
+  footer .tg-footer-logo img,
+  .tg-footer-logo a img {
+    height: 100px !important;
+    max-height: 100px !important;
+  }
+}
+
 .bb-logo-light-bg {
   content: url('/uploads/brand/logo-agency-color.png');
-  max-height: 48px;
+  max-height: 115px;
   width: auto;
 }
 
 .bb-logo-dark-bg {
   content: url('/uploads/brand/logo-agency-white.png');
-  max-height: 48px;
+  max-height: 135px;
   width: auto;
 }
 
