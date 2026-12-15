@@ -27,6 +27,11 @@ class BeyondBordersController extends Controller
         return view('beyondborders.corporate_portal');
     }
 
+    public function dashboardPreview()
+    {
+        return view('beyondborders.dashboard_preview');
+    }
+
     public function depositWallet()
     {
         $user = Auth::guard('web')->user();

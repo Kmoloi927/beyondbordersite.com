@@ -109,22 +109,22 @@
         <div class="tg-header__area tg-header-lg-space z-index-999 tg-transparent" id="header-sticky">
             <div class="container-fluid container-1860">
                 <div class="row align-items-center">
-                    <div class="col-lg-7 col-5">
-                        <div class="tgmenu__wrap d-flex align-items-center">
-                            <div class="logo">
-                                <a class="logo-1" href="{{ route('home') }}"><img
-                                        src="{{ asset($general_setting->logo) }}" alt="Logo"></a>
-                                <a class="logo-2 d-none" href="{{ route('home') }}"><img
-                                        src="{{ asset($general_setting->secondary_logo) }}" alt="Logo"></a>
-                            </div>
-                            <nav class="tgmenu__nav tgmenu-1-space ml-180">
-                                <div class="tgmenu__navbar-wrap tgmenu__main-menu d-none d-xl-flex">
-                                    @include('components.common_navitems')
-                                </div>
-                            </nav>
+                    <div class="col-xl-3 col-lg-4 col-6">
+                        <div class="logo">
+                            <a class="logo-1" href="{{ route('home') }}"><img
+                                    src="{{ asset($general_setting->logo ?: 'uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders Travel Agency"></a>
+                            <a class="logo-2 d-none" href="{{ route('home') }}"><img
+                                    src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency"></a>
                         </div>
                     </div>
-                    <div class="col-lg-5 col-7">
+                    <div class="col-xl-6 d-none d-xl-flex justify-content-center">
+                        <nav class="tgmenu__nav">
+                            <div class="tgmenu__navbar-wrap tgmenu__main-menu d-flex justify-content-center">
+                                @include('components.common_navitems')
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="col-xl-3 col-lg-8 col-6">
                         <div class="tg-menu-right-action d-flex align-items-center justify-content-end">
                             <div class="tg-header-contact-info d-flex align-items-center">
                                 <span class="tg-header-contact-icon mr-5 d-none d-xl-block">
