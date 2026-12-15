@@ -37,7 +37,7 @@
                                 <h4 class="mb-3" style="color:#2D2677;">How the Connected Journey Works</h4>
                                 <ol class="mb-4" style="line-height: 1.9;">
                                     <li><strong>Register your permanent profile</strong> &amp; complete eKYC verification</li>
-                                    <li><strong>Load Deposit Wallet</strong> via Olympus Pay (regulated custody)</li>
+                                    <li><strong>Load Deposit Wallet</strong> securely for travel bookings</li>
                                     <li><strong>Book verified travel services</strong> (Hotels, Flights, Cars, Safari, Medical, Education, Investment)</li>
                                     <li><strong>Check in with Member QR</strong> at the merchant location</li>
                                     <li><strong>Merchant &amp; Referral Settlement</strong> + Rewards Points credited automatically</li>

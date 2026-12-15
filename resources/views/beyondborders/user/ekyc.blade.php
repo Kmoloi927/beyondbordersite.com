@@ -14,7 +14,7 @@
                     {{ ($user->kyc_status ?? 0) == 1 ? 'eKYC Verified' : 'Pending eKYC Verification' }}
                 </span>
             </div>
-            <p class="text-muted small">Complete eKYC once to unlock auto-filled bookings, Bank of Botswana escrow-protected wallets, and Olympus Pay wallet provisioning. Identity records are protected under Botswana's Data Protection Act.</p>
+            <p class="text-muted small">Complete your permanent digital profile once to unlock auto-filled bookings, protected travel wallets, and referral rewards. Identity records are protected under Botswana's Data Protection Act.</p>
             <div class="row g-3 mt-2">
                 <div class="col-md-6"><strong>Full Name:</strong> {{ $user->name }}</div>
                 <div class="col-md-6"><strong>Email:</strong> {{ $user->email }}</div>

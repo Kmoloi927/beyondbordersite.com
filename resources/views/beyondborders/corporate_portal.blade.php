@@ -19,7 +19,7 @@
                 ['2. Add Employees & Roles', 'Invite team members and assign real-time permissions: Traveler, Approver, or Finance.'],
                 ['3. Set Budgets & Approvals', 'Define departmental budgets, approval thresholds, and spending limits with real-time booking approval notifications.'],
                 ['4. Centralized Billing — Single Invoice', 'Consolidate hotels, flights, and car rentals into one VAT-compliant invoice with PDF/CSV accounting exports.'],
-                ['5. Travel Reports & Corporate Wallet', 'Track spend analytics and fund all employee trips from one Olympus Pay escrow-protected Corporate Wallet (mobile money ready).'],
+                ['5. Travel Reports & Corporate Wallet', 'Track spend analytics and fund all employee trips from one protected Corporate Wallet (mobile money ready).'],
                 ['6. Sports & Investment Group Travel', 'Dedicated coordination for sports clubs, academies, factory visits, trade exhibitions, and executive travel.'],
             ] as [$heading, $desc])
             <div class="col-md-6 col-lg-4">

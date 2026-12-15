@@ -1,0 +1,89 @@
+/* Beyond Borders Travel Agency — Unified Solid Blue Dashboard Theme (Member, Merchant & Admin) */
+body#crancy-dark-light,
+.crancy-body-area,
+.crancy-adashboard {
+  background-color: #ffffff !important;
+}
+
+/* Solid Dark Blue Full-Height Left Sidebar */
+.crancy-smenu,
+.crancy-smenu .admin-menu {
+  background-color: #1B164F !important;
+  min-height: 100vh !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.crancy-smenu .logo {
+  background-color: #2D2677 !important;
+  min-height: 92px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.crancy-smenu .crancy-logo img {
+  height: 62px !important;
+  max-height: 62px !important;
+  width: auto !important;
+  max-width: 210px !important;
+  object-fit: contain !important;
+}
+
+/* White text & icons in Left Sidebar */
+.crancy-smenu .menu-bar__one li a,
+.crancy-smenu .menu-bar__name,
+.crancy-smenu .crancy-menu-icon,
+.crancy-smenu .crancy-menu-icon i,
+.crancy-smenu .crancy-menu-icon svg,
+.crancy-smenu .crancy-menu-icon svg path,
+.crancy-smenu .crancy-menu-icon svg circle,
+.crancy-smenu .crancy-menu-icon svg ellipse {
+  color: #ffffff !important;
+  stroke: #ffffff;
+}
+
+.crancy-smenu .menu-bar__one li a {
+  border-radius: 10px !important;
+  transition: background-color 0.18s ease !important;
+}
+
+.crancy-smenu .menu-bar__one li a:hover,
+.crancy-smenu .menu-bar__one li.active > a {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-left: 3px solid #4CAEE3 !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown {
+  background-color: rgba(0, 0, 0, 0.18) !important;
+  border-radius: 8px;
+}
+
+/* Solid Royal Blue Top App Bar */
+header.crancy-header,
+.crancy-header__inner {
+  background-color: #2D2677 !important;
+  min-height: 92px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.crancy-header__title,
+.crancy-header__text,
+.crancy-header__author-title,
+.crancy-header__author-text,
+.crancy-header a,
+.crancy-header i {
+  color: #ffffff !important;
+}
+
+.crancy-header__text {
+  opacity: 0.82;
+}
+
+/* Crisp user profile image on top right */
+.crancy-header__author-img img {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid rgba(255, 255, 255, 0.55) !important;
+}

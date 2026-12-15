@@ -8,7 +8,7 @@
 <section class="crancy-adashboard crancy-show">
     <div class="container container__bscreen">
         <div class="card border-0 shadow-sm rounded-4 p-4 mg-top-30">
-            <h5 class="mb-3" style="color:#2D2677;">Olympus Pay Payouts</h5>
+            <h5 class="mb-3" style="color:#2D2677;">Merchant Payout History</h5>
             <div class="table-responsive">
                 <table class="table table-hover">
                     <thead><tr><th>Payout ID</th><th>Status</th><th>Amount</th><th>Last Synced</th></tr></thead>

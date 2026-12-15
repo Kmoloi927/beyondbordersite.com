@@ -28,6 +28,7 @@
 
 
     @stack('style_section')
+    <link rel="stylesheet" href="{{ asset('assets/css/beyond-borders-dashboard.css') }}?v={{ filemtime(public_path('assets/css/beyond-borders-dashboard.css')) }}">
 </head>
 
 <body id="crancy-dark-light">
@@ -41,7 +42,7 @@
                 <!-- Logo -->
                 <div class="logo crancy-sidebar-padding pd-right-0">
                     <a class="crancy-logo" href="{{ route('agency.dashboard') }}">
-                        <img src="{{ asset($general_setting->secondary_logo) }}" alt="logo">
+                        <img src="{{ asset('uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders">
                     </a>
                     <div id="crancy__sicon" class="crancy__sicon close-icon">
                         <span>

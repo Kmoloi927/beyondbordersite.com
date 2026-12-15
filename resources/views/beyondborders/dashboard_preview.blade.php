@@ -21,14 +21,14 @@
             --bb-text: #16182B;
             --bb-muted: #667085;
             --bb-sidebar-w: 270px;
-            --bb-appbar-h: 84px;
+            --bb-appbar-h: 96px;
         }
         body {
             background: var(--bb-bg);
             color: var(--bb-text);
             font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
             margin: 0;
-            padding-bottom: 84px;
+            padding-bottom: 0;
         }
         /* Solid Blue Top App Bar with White Reverse Logo */
         .bb-appbar {
@@ -50,7 +50,7 @@
             gap: 20px;
         }
         .bb-appbar-brand img {
-            height: 60px;
+            height: 76px;
             width: auto;
             object-fit: contain;
         }
@@ -158,6 +158,8 @@
             border-right: 1px solid rgba(255, 255, 255, 0.08);
             padding: 20px 14px;
             flex-shrink: 0;
+            align-self: stretch;
+            min-height: calc(100vh - var(--bb-appbar-h));
         }
         .bb-nav-section-label {
             font-size: 11px;
@@ -352,12 +354,16 @@
             </div>
         </div>
         <div class="bb-appbar-actions">
-            <span class="bb-ekyc-pill"><i class="fas fa-shield-check"></i> eKYC Verified · BoB Escrow</span>
             <a href="{{ route('user.refer-earn') }}" class="bb-icon-btn" title="My QR Code"><i class="fas fa-qrcode"></i></a>
             <button class="bb-icon-btn" title="Notifications"><i class="fas fa-bell"></i><span class="dot"></span></button>
+            @php $bbUser = Auth::guard('web')->user(); @endphp
             <div class="bb-avatar-chip">
-                <span class="bb-avatar-circle">BB</span>
-                <span class="d-none d-sm-inline">Member Portal</span>
+                @if($bbUser && !empty($bbUser->image))
+                    <img src="{{ asset($bbUser->image) }}" alt="{{ $bbUser->name }}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.6);">
+                @else
+                    <img src="{{ asset('uploads/website-images/placeholder-image.png') }}" alt="User Profile" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.6);">
+                @endif
+                <span class="d-none d-sm-inline">{{ $bbUser->name ?? 'Member Profile' }}</span>
             </div>
         </div>
     </header>
@@ -389,8 +395,8 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
                 <div>
                     <span class="badge rounded-pill mb-1" style="background:rgba(45,38,119,0.1);color:#2D2677;">Refined PWA Design System Sample</span>
-                    <h3 class="mb-0 fw-bold" style="color:#16182B;">Welcome back, Traveller</h3>
-                    <div class="small text-muted">Olympus Pay Authoritative Custody · Balances synced via signed webhooks</div>
+                    <h3 class="mb-0 fw-bold" style="color:#16182B;">Welcome back, {{ $bbUser->name ?? 'Traveller' }}</h3>
+                    <div class="small text-muted">Manage your travel funds, bookings, rewards, and QR pass in one place.</div>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="{{ route('user.wallets.deposit') }}" class="btn btn-sm px-3 py-2 rounded-pill text-white fw-semibold" style="background:#2D2677;"><i class="fas fa-plus me-1"></i> Load Deposit</a>
@@ -404,7 +410,7 @@
                     <div class="bb-wallet-card bb-wallet-deposit">
                         <div class="bb-wallet-label"><span>Deposit Wallet</span><i class="fas fa-wallet"></i></div>
                         <div class="bb-wallet-amount">BWP 12,450.00</div>
-                        <div class="bb-wallet-meta">Escrow Protected · Olympus Pay Custody</div>
+                        <div class="bb-wallet-meta">Primary Transaction &amp; Travel Funds Wallet</div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
