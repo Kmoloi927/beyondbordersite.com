@@ -14,30 +14,67 @@
   --tg-theme-secondary: #4CAEE3;
 }
 
-/* Enlarged Beyond Borders Logos & Taller Header for Clean 3-Zone Balance */
+/* Enlarged Beyond Borders Logos — Unlock Tourex .logo container width caps */
 header.tg-header-height .tg-header__area {
-  min-height: 132px;
+  min-height: 118px;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+header .logo,
+header .logo a,
+.tg-header__area .logo,
+.tg-header__area .logo a {
+  width: auto !important;
+  max-width: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  overflow: visible !important;
 }
 
 header .logo img,
 .tg-header__area .logo img,
 .logo a img {
-  height: 132px !important;
-  max-height: 132px !important;
-  max-width: 300px !important;
+  height: 100px !important;
+  max-height: 100px !important;
   width: auto !important;
-  object-fit: contain;
+  max-width: 280px !important;
+  min-width: 190px !important;
+  object-fit: contain !important;
 }
 
 .tg-header__area.header-sticky {
-  min-height: 92px;
+  min-height: 86px;
 }
 
 .tg-header__area.header-sticky .logo img {
-  height: 90px !important;
-  max-height: 90px !important;
+  height: 76px !important;
+  max-height: 76px !important;
+  min-width: 150px !important;
+}
+
+/* True 3-Column Centered Header Layout (impossible for menu to overlap right column) */
+@media (min-width: 1200px) {
+  .tg-header__area .row.align-items-center {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center !important;
+    column-gap: 16px !important;
+  }
+  .tg-header__area .row.align-items-center > div {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .tg-header__area .tgmenu__nav,
+  .tg-header__area .tgmenu__navbar-wrap,
+  .tg-header__area .tgmenu__navbar-wrap > ul#main-nav {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-content: center !important;
+  }
 }
 
 /* Match header phone number font size to menu tab text (13.5px) */

@@ -126,11 +126,11 @@
                     </div>
                     <div class="col-xl-3 col-lg-8 col-6">
                         <div class="tg-menu-right-action d-flex align-items-center justify-content-end">
-                            <div class="tg-header-contact-info d-flex align-items-center">
-                                <span class="tg-header-contact-icon mr-5 d-none d-xl-block">
+                            <div class="tg-header-contact-info d-none d-xxl-flex align-items-center">
+                                <span class="tg-header-contact-icon mr-5">
                                     @include('svg.search_phone')
                                 </span>
-                                <div class="tg-header-contact-number d-none d-xl-block">
+                                <div class="tg-header-contact-number">
                                     <span>{{ __('translate.Call Us') }}:</span>
                                     <a href="tel:{{ $footer->phone }}">{{ $footer->phone }}</a>
                                 </div>

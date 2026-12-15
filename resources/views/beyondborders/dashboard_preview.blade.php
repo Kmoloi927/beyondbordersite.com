@@ -15,13 +15,13 @@
             --bb-sky: #4CAEE3;
             --bb-magenta: #D62884;
             --bb-amber: #F58220;
-            --bb-bg: #F4F6FB;
+            --bb-bg: #FFFFFF;
             --bb-card: #FFFFFF;
-            --bb-border: rgba(45, 38, 119, 0.08);
+            --bb-border: rgba(45, 38, 119, 0.10);
             --bb-text: #16182B;
             --bb-muted: #667085;
-            --bb-sidebar-w: 264px;
-            --bb-appbar-h: 68px;
+            --bb-sidebar-w: 270px;
+            --bb-appbar-h: 84px;
         }
         body {
             background: var(--bb-bg);
@@ -30,45 +30,46 @@
             margin: 0;
             padding-bottom: 84px;
         }
-        /* Modern Top App Bar */
+        /* Solid Blue Top App Bar with White Reverse Logo */
         .bb-appbar {
             position: sticky;
             top: 0;
             z-index: 1030;
             height: var(--bb-appbar-h);
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--bb-border);
+            background: #2D2677;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 20px;
+            padding: 0 24px;
         }
         .bb-appbar-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 20px;
         }
         .bb-appbar-brand img {
-            height: 44px;
+            height: 60px;
             width: auto;
             object-fit: contain;
         }
         .bb-search-pill {
-            background: #EEF1F8;
-            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            padding: 7px 14px;
+            padding: 8px 14px;
             display: flex;
             align-items: center;
             gap: 8px;
             width: 300px;
             transition: all 0.2s;
+            color: #ffffff;
         }
+        .bb-search-pill i { color: rgba(255, 255, 255, 0.8) !important; }
         .bb-search-pill:focus-within {
-            background: #fff;
-            border-color: var(--bb-sky);
-            box-shadow: 0 0 0 3px rgba(76, 174, 227, 0.15);
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #4CAEE3;
         }
         .bb-search-pill input {
             border: none;
@@ -76,7 +77,9 @@
             outline: none;
             font-size: 13px;
             width: 100%;
+            color: #ffffff;
         }
+        .bb-search-pill input::placeholder { color: rgba(255, 255, 255, 0.72); }
         .bb-appbar-actions {
             display: flex;
             align-items: center;
@@ -86,15 +89,16 @@
             width: 38px;
             height: 38px;
             border-radius: 12px;
-            border: 1px solid var(--bb-border);
-            background: #fff;
-            color: var(--bb-indigo);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             position: relative;
         }
+        .bb-icon-btn:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
         .bb-icon-btn .dot {
             position: absolute;
             top: 8px;
@@ -105,8 +109,9 @@
             background: var(--bb-magenta);
         }
         .bb-ekyc-pill {
-            background: rgba(16, 185, 129, 0.12);
-            color: #047857;
+            background: rgba(16, 185, 129, 0.22);
+            color: #A7F3D0;
+            border: 1px solid rgba(167, 243, 208, 0.35);
             font-size: 12px;
             font-weight: 600;
             padding: 6px 12px;
@@ -121,8 +126,9 @@
             gap: 8px;
             padding: 4px 12px 4px 4px;
             border-radius: 999px;
-            background: #fff;
-            border: 1px solid var(--bb-border);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff;
             font-size: 13px;
             font-weight: 600;
         }
@@ -130,7 +136,7 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--bb-indigo), var(--bb-sky));
+            background: linear-gradient(135deg, var(--bb-sky), var(--bb-magenta));
             color: #fff;
             display: inline-flex;
             align-items: center;
@@ -139,15 +145,17 @@
             font-weight: 700;
         }
 
-        /* Shell: Collapsible Sidebar + Fluid Main Canvas */
+        /* Shell: Solid Dark Blue Sidebar + Crisp White Main Body */
         .bb-shell {
             display: flex;
             min-height: calc(100vh - var(--bb-appbar-h));
+            background: #FFFFFF;
         }
         .bb-sidebar {
             width: var(--bb-sidebar-w);
-            background: #fff;
-            border-right: 1px solid var(--bb-border);
+            background: #1B164F;
+            color: #ffffff;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
             padding: 20px 14px;
             flex-shrink: 0;
         }
@@ -156,8 +164,8 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--bb-muted);
-            padding: 12px 12px 6px;
+            color: rgba(255, 255, 255, 0.55);
+            padding: 14px 12px 6px;
         }
         .bb-nav-link {
             display: flex;
@@ -165,32 +173,33 @@
             gap: 12px;
             padding: 10px 14px;
             border-radius: 12px;
-            color: #344054;
+            color: rgba(255, 255, 255, 0.9);
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             transition: all 0.18s;
         }
         .bb-nav-link i {
             width: 18px;
             text-align: center;
-            color: var(--bb-muted);
+            color: rgba(255, 255, 255, 0.85);
         }
         .bb-nav-link:hover {
-            background: #F4F6FB;
-            color: var(--bb-indigo);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
         .bb-nav-link:hover i {
-            color: var(--bb-indigo);
+            color: #4CAEE3;
         }
         .bb-nav-link.active {
-            background: linear-gradient(135deg, rgba(45, 38, 119, 0.10), rgba(76, 174, 227, 0.12));
-            color: var(--bb-indigo);
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
             font-weight: 700;
+            border-left: 3px solid #4CAEE3;
         }
         .bb-nav-link.active i {
-            color: var(--bb-indigo);
+            color: #4CAEE3;
         }
 
         /* Main Content */
@@ -336,7 +345,7 @@
     <!-- Unified Modern App Bar -->
     <header class="bb-appbar">
         <div class="bb-appbar-brand">
-            <a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders"></a>
+            <a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders"></a>
             <div class="bb-search-pill">
                 <i class="fas fa-search text-muted"></i>
                 <input type="text" placeholder="Search destinations, bookings, invoices...">
