@@ -23,6 +23,17 @@
                                     @csrf
                                     <div class="row">
                                         <div class="col-lg-12 mb-25">
+                                            <label class="form-label fw-semibold" style="color:#2D2677;">Account Type *</label>
+                                            <select name="account_type" class="input" required style="height:52px;padding:0 16px;">
+                                                <option value="member" {{ old('account_type', 'member') === 'member' ? 'selected' : '' }}>Member / Traveller (Permanent Profile, Wallets &amp; Rewards)</option>
+                                                <option value="merchant" {{ old('account_type') === 'merchant' ? 'selected' : '' }}>Merchant / Travel Partner (Hotels, Cars, Tours &amp; Agencies)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-lg-12 mb-25">
+                                            <input class="input" name="referral_code" type="text"
+                                                placeholder="Referral Code (Optional)" value="{{ old('referral_code', request('ref', session('bb_referral_code', ''))) }}">
+                                        </div>
+                                        <div class="col-lg-12 mb-25">
                                             <input class="input" name="name" type="text"
                                                 placeholder="{{ __('translate.Name') }}" value="{{ old('name') }}">
                                         </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use Exception;
+use App\Models\Admin;
 use App\Models\User;
 use App\Rules\Captcha;
 use Auth, Hash, Str, Mail;
@@ -73,12 +74,22 @@ class LoginController extends Controller
         $this->validate($request, $rules, $custom_error);
 
 
-        $credentials = [
-            'email' => $request->email,
-            'password' => $request->password,
-        ];
+        $email = strtolower(trim((string) $request->email));
+        $password = (string) $request->password;
+        $remember = (bool) $request->remember;
 
-        $user = User::where('email', $request->email)->first();
+        // 1. Unified Login: Check Super Admin / Admin guard first
+        $admin = Admin::where('email', $email)->first();
+        if ($admin && $admin->status == $admin::STATUS_ACTIVE && Hash::check($password, $admin->password)) {
+            Auth::guard('admin')->login($admin, $remember);
+            $request->session()->regenerate();
+
+            $notify_message = array('message' => trans('translate.Login successfully'), 'alert-type' => 'success');
+            return redirect()->route('admin.dashboard')->with($notify_message);
+        }
+
+        // 2. Unified Login: Check Member (is_seller=0) or Merchant/Agency (is_seller=1)
+        $user = User::where('email', $email)->first();
 
         if($user){
             if($user->status == $user::STATUS_ACTIVE && $user->is_banned == $user::BANNED_INACTIVE){
@@ -88,18 +99,16 @@ class LoginController extends Controller
                         $notify_message = array('message' => $notify_message, 'alert-type' => 'error');
                         return redirect()->back()->with($notify_message);
                     }
-                    if(Hash::check($request->password, $user->password)){
-                        if(Auth::guard('web')->attempt($credentials, $request->remember)){
-                            $request->session()->regenerate();
+                    if(Hash::check($password, $user->password)){
+                        Auth::guard('web')->login($user, $remember);
+                        $request->session()->regenerate();
 
-                            $notify_message = trans('translate.Login successfully');
-                            $notify_message = array('message' => $notify_message, 'alert-type' => 'success');
-                            if($user->is_seller == 1){
-                                return redirect()->route('agency.dashboard')->with($notify_message);
-                            }else{
-                                return redirect()->route('user.dashboard')->with($notify_message);
-                            }
-
+                        $notify_message = trans('translate.Login successfully');
+                        $notify_message = array('message' => $notify_message, 'alert-type' => 'success');
+                        if($user->is_seller == 1){
+                            return redirect()->route('agency.dashboard')->with($notify_message);
+                        }else{
+                            return redirect()->route('user.dashboard')->with($notify_message);
                         }
                     }else{
                         $notify_message = trans('translate.Credential does not match');

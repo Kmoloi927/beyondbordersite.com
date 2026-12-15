@@ -11,8 +11,10 @@ use Illuminate\Http\Request;
 use App\Mail\UserRegistration;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Modules\EmailSetting\App\Models\EmailTemplate;
 
@@ -63,7 +65,8 @@ class RegisterController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', 'min:4', 'max:100'],
+            'account_type' => ['required', 'in:member,merchant'],
+            'password' => ['required', 'confirmed', 'max:100', Password::min(12)->mixedCase()->numbers()->symbols()],
             'g-recaptcha-response'=>new Captcha()
 
         ],[
@@ -72,15 +75,15 @@ class RegisterController extends Controller
             'email.unique' => trans('translate.Email already exist'),
             'password.required' => trans('translate.Password is required'),
             'password.confirmed' => trans('translate.Confirm password does not match'),
-            'password.min' => trans('translate.You have to provide minimum 4 character password'),
         ]);
 
         $user = User::create([
             'name' => $request->name,
-            'email' => $request->email,
+            'email' => strtolower(trim((string) $request->email)),
             'username' => Str::slug($request->name).'-'.date('Ymdhis'),
             'status' => 'enable',
             'is_banned' => 'no',
+            'is_seller' => $request->account_type === 'merchant' ? '1' : '0',
             'password' => Hash::make($request->password),
             'verification_token' => Str::random(100),
         ]);
@@ -124,9 +127,15 @@ class RegisterController extends Controller
             $user->verification_token = null;
             $user->save();
 
+            Auth::guard('web')->login($user);
+            $request->session()->regenerate();
+
             $notify_message = trans('translate.Verification Successfully');
             $notify_message = array('message' => $notify_message, 'alert-type' => 'success');
-            return redirect()->route('user.login')->with($notify_message);
+            if ($user->is_seller == 1) {
+                return redirect()->route('agency.dashboard')->with($notify_message);
+            }
+            return redirect()->route('user.dashboard')->with($notify_message);
         }else{
 
             $notify_message = trans('translate.Invalid token or email');

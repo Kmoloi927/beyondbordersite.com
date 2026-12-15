@@ -15,7 +15,7 @@
                     <div class="tg-login-wrapper">
                         <div class="tg-login-top text-center mb-30">
                             <h2>{{ __('translate.Sign in to your account') }}</h2>
-                            <p>{{ __('translate.Enter your credentials to access your account') }}.</p>
+                            <p>Unified Beyond Borders Portal — Member, Merchant &amp; Admin sign-in routes directly to your dashboard.</p>
                         </div>
                         <div class="tg-login-form">
                             <div class="tg-tour-about-review-form">
@@ -33,7 +33,7 @@
                                         <div class="col-lg-12">
                                             <div class="d-flex align-items-center justify-content-between">
                                                 <div class="review-checkbox d-flex align-items-center mb-25">
-                                                    <input class="tg-checkbox" type="checkbox" id="australia">
+                                                    <input class="tg-checkbox" type="checkbox" name="remember" value="1" id="australia">
                                                     <label for="australia"
                                                         class="tg-label">{{ __('translate.Remember me') }}</label>
                                                 </div>

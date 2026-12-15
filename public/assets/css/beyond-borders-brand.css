@@ -16,7 +16,7 @@
 
 /* Enlarged Beyond Borders Logos & Taller Header for Clean Balance */
 header.tg-header-height .tg-header__area {
-  min-height: 112px;
+  min-height: 124px;
   padding-top: 10px;
   padding-bottom: 10px;
 }
@@ -24,20 +24,32 @@ header.tg-header-height .tg-header__area {
 header .logo img,
 .tg-header__area .logo img,
 .logo a img {
-  height: 108px !important;
-  max-height: 108px !important;
-  max-width: 260px !important;
+  height: 124px !important;
+  max-height: 124px !important;
+  max-width: 280px !important;
   width: auto !important;
   object-fit: contain;
 }
 
 .tg-header__area.header-sticky {
-  min-height: 88px;
+  min-height: 92px;
 }
 
 .tg-header__area.header-sticky .logo img {
-  height: 82px !important;
-  max-height: 82px !important;
+  height: 88px !important;
+  max-height: 88px !important;
+}
+
+/* Match header phone number font size to menu tab text (13.5px) */
+.tg-header-contact-info,
+.tg-header-contact-number,
+.tg-header-contact-number span,
+.tg-header-contact-number a,
+header a[href^="tel:"] {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
 }
 
 footer .tg-footer-logo img,
