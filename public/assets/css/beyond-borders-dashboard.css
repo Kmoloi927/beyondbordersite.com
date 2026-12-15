@@ -15,17 +15,21 @@ body#crancy-dark-light,
 
 .crancy-smenu .logo {
   background-color: #2D2677 !important;
-  min-height: 92px !important;
+  min-height: 116px !important;
   display: flex !important;
   align-items: center !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
+.crancy-smenu .crancy-logo,
 .crancy-smenu .crancy-logo img {
-  height: 62px !important;
-  max-height: 62px !important;
   width: auto !important;
-  max-width: 210px !important;
+  max-width: 245px !important;
+}
+
+.crancy-smenu .crancy-logo img {
+  height: 94px !important;
+  max-height: 94px !important;
   object-fit: contain !important;
 }
 
@@ -62,7 +66,7 @@ body#crancy-dark-light,
 header.crancy-header,
 .crancy-header__inner {
   background-color: #2D2677 !important;
-  min-height: 92px !important;
+  min-height: 116px !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 

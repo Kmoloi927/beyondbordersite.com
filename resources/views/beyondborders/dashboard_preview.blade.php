@@ -21,7 +21,7 @@
             --bb-text: #16182B;
             --bb-muted: #667085;
             --bb-sidebar-w: 270px;
-            --bb-appbar-h: 96px;
+            --bb-appbar-h: 120px;
         }
         body {
             background: var(--bb-bg);
@@ -50,7 +50,7 @@
             gap: 20px;
         }
         .bb-appbar-brand img {
-            height: 76px;
+            height: 112px;
             width: auto;
             object-fit: contain;
         }

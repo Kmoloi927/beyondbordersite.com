@@ -33,6 +33,23 @@ This repository (`/Users/geraldmashonga/devops/Websites/beyond-borders-pwa`) is 
 - **Logos** (`public/uploads/brand/`): Use `logo-agency-white.png` (white reverse) on dark/blue headers & footers; `logo-agency-color.png` on light surfaces.
 - **Dashboard Layout**: Solid `#2D2677` top app bar with enlarged white reverse logo + user profile image on top right; solid `#1B164F` full-height left sidebar with white text & icons; crisp `#FFFFFF` main body; mobile-first bottom PWA tab bar on `< 992px`.
 
-## 4. Local Docker & GCP Deployment (`africa-south1`)
-- Local dev runs exclusively on **Docker Compose** (`beyond-borders-app` `:8080`, `beyond-borders-mysql` `:3307`, `beyond-borders-redis` `:6379`, `beyond-borders-mailpit` `:8025`) with `restart: unless-stopped`.
-- Production deploys via `cloudbuild.yaml` → Artifact Registry (`africa-south1`) → Cloud Run + Cloud SQL Private IP + Secret Manager + Cloud Armor + Cloud NAT.
+## 4. GCP Cloud Infrastructure & CI/CD Deployment Workflow (`africa-south1`)
+
+### Target GCP Architecture (Johannesburg — `africa-south1`)
+- **Compute**: **Google Cloud Run** (stateless Nginx + PHP 8.2-FPM container from `Dockerfile`, port `8080`) + **Cloud Run Jobs** for `php artisan migrate --force` and scheduled mirror reconciliation (`php artisan olympus:sync-mirror`).
+- **Database**: **Cloud SQL for MySQL 8** (Private IP over VPC, Cloud KMS + Google-managed encryption, automated daily backups & documented restore tests).
+- **Cache, Sessions & Queues**: **Memorystore for Redis** (zero local disk state inside containers).
+- **Storage**: Two **Cloud Storage (GCS)** buckets — `bb-private-docs` (strict IAM, short-lived signed URLs for invoices/compliance) and `bb-public-media` (CDN-backed brand/destination assets).
+- **Networking & Partner Allowlisting**: **VPC** + **Cloud NAT** (static outbound IP for Olympus Pay API allowlisting) + **Global HTTPS Load Balancer (TLS 1.2+)** + **Cloud Armor WAF** (OWASP rules + rate limiting; must NOT rewrite raw webhook request bodies on `POST /api/webhooks/olympus`).
+- **Secrets & Observability**: **GCP Secret Manager** (`APP_KEY`, DB credentials, `OLYMPUS_API_KEY`, `OLYMPUS_MIRROR_KEY`, `OLYMPUS_WEBHOOK_SECRET`, SMTP) + **Cloud KMS** + **Cloud Logging / Monitoring / Cloud Audit Logs**.
+
+### 3-Environment Promotion Workflow
+1. **Development (Local Docker Compose)**:
+   - Runs via `docker-compose.yml` (`beyond-borders-app` `:8080`, `beyond-borders-mysql` `:3307`, `beyond-borders-redis` `:6379`, `beyond-borders-mailpit` `:8025`) with `restart: unless-stopped`.
+   - Uses test credentials only (`OLYMPUS_PAY_ENABLED=false` or sandbox `olp_test_` keys).
+2. **Staging (GCP `africa-south1`)**:
+   - Triggered from private Git repo via `cloudbuild.yaml` → Docker build → `composer audit` & PHPUnit (`OlympusWebhookSignatureTest`) → Artifact Registry (`africa-south1-docker.pkg.dev/$PROJECT_ID/beyond-borders/app`) → Cloud Run staging revision.
+   - Connects strictly to **Olympus Pay Sandbox** (`olp_test_`) for full 8-stage integration, webhook, idempotency, and reconciliation validation.
+3. **Production (GCP `africa-south1`)**:
+   - Requires **manual deployment approval**, versioned Artifact Registry image tag (instant rollback capability), separate `olp_live_` credentials in Secret Manager, and completed **Section 18 regulatory & safeguarding sign-offs** before flipping `OLYMPUS_PAY_ENABLED=true`.
+   - Olympus Pay has **zero IAM, repository, Artifact Registry, Cloud Build, or Cloud SQL access**.
