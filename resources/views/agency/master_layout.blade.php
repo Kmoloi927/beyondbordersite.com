@@ -304,6 +304,7 @@
 
     @stack('js_section')
 
+        @include('beyondborders.partials.mobile_bottom_nav')
 </body>
 
 </html>

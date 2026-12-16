@@ -19,6 +19,34 @@
                         <!-- Dashboard Inner -->
                         <div class="crancy-dsinner">
 
+                            {{-- Beyond Borders Merchant Quick Operations Bar --}}
+                            <div class="row g-3 mg-top-30">
+                                <div class="col-6 col-lg-3">
+                                    <a href="{{ route('agency.access-system') }}" class="bb-quick-btn h-100">
+                                        <span class="bb-quick-icon"><i class="fas fa-qrcode"></i></span>
+                                        <span>Access System (QR Check-In &amp; Pay)</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <a href="{{ route('agency.invoices') }}" class="bb-quick-btn h-100">
+                                        <span class="bb-quick-icon"><i class="fas fa-file-upload"></i></span>
+                                        <span>Upload Booking Invoice</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <a href="{{ route('agency.settlements') }}" class="bb-quick-btn h-100">
+                                        <span class="bb-quick-icon"><i class="fas fa-handshake"></i></span>
+                                        <span>Settlement History</span>
+                                    </a>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <a href="{{ route('agency.payouts') }}" class="bb-quick-btn h-100">
+                                        <span class="bb-quick-icon"><i class="fas fa-money-bill-wave"></i></span>
+                                        <span>Merchant Payouts</span>
+                                    </a>
+                                </div>
+                            </div>
+
                             <div class="row row__bscreen">
 
                                 <div class="col-xxl-3 col-md-6 col-12 mg-top-30">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use Exception;
 use App\Models\Admin;
 use App\Models\User;
+use App\Services\AuditLogger;
 use App\Rules\Captcha;
 use Auth, Hash, Str, Mail;
 use App\Helper\EmailHelper;
@@ -83,6 +84,7 @@ class LoginController extends Controller
         if ($admin && $admin->status == $admin::STATUS_ACTIVE && Hash::check($password, $admin->password)) {
             Auth::guard('admin')->login($admin, $remember);
             $request->session()->regenerate();
+            AuditLogger::record('admin', $admin->id, 'auth.login_success', $admin->email, ['guard' => 'admin'], $request);
 
             $notify_message = array('message' => trans('translate.Login successfully'), 'alert-type' => 'success');
             return redirect()->route('admin.dashboard')->with($notify_message);
@@ -102,6 +104,7 @@ class LoginController extends Controller
                     if(Hash::check($password, $user->password)){
                         Auth::guard('web')->login($user, $remember);
                         $request->session()->regenerate();
+                        AuditLogger::record($user->is_seller == 1 ? 'merchant' : 'member', $user->id, 'auth.login_success', $user->email, ['guard' => 'web'], $request);
 
                         $notify_message = trans('translate.Login successfully');
                         $notify_message = array('message' => $notify_message, 'alert-type' => 'success');

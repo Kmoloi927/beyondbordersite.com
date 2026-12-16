@@ -21,6 +21,12 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
+        // BoB Mobile-Wallet Hygiene: prevent browsers/proxies from caching authenticated financial/dashboard pages
+        if ($request->is('user/*', 'agency/*', 'admin/*', 'api/*')) {
+            $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+            $response->headers->set('Pragma', 'no-cache');
+        }
+
         return $response;
     }
 }

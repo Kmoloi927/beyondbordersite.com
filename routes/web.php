@@ -65,7 +65,6 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
 
     Route::get('/join', [BeyondBordersController::class, 'joinQr'])->name('beyondborders.join');
     Route::get('/corporate-portal', [BeyondBordersController::class, 'corporatePortal'])->name('beyondborders.corporate');
-    Route::get('/dashboard-preview', [BeyondBordersController::class, 'dashboardPreview'])->name('beyondborders.dashboard-preview');
 
     Route::get('/login', function () {
         return redirect()->route('user.login');

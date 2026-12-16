@@ -13,6 +13,65 @@
     <section class="crancy-adashboard crancy-show">
         <div class="container container__bscreen">
 
+            @php
+                $bbMember = Auth::guard('web')->user();
+                $bbWallet = \Illuminate\Support\Facades\Schema::hasTable('olympus_mirror_wallets')
+                    ? \Illuminate\Support\Facades\DB::table('olympus_mirror_wallets')->where('user_id', $bbMember->id)->first()
+                    : null;
+                $bbBalance = number_format((($bbWallet->balance_minor ?? 0) / 100), 2);
+                $bbCurrency = $bbWallet->currency ?? 'BWP';
+            @endphp
+
+            {{-- Beyond Borders Production 3-Wallet Hero Overview --}}
+            <div class="row g-3 mg-top-30">
+                <div class="col-lg-4 col-md-6">
+                    <a href="{{ route('user.wallets.deposit') }}" class="text-decoration-none">
+                        <div class="bb-wallet-card bb-wallet-deposit">
+                            <div class="bb-wallet-label"><span>Deposit Wallet</span><i class="fas fa-wallet"></i></div>
+                            <div class="bb-wallet-amount">{{ $bbCurrency }} {{ $bbBalance }}</div>
+                            <div class="bb-wallet-meta">Primary Travel Funds Wallet · Tap to manage</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="{{ route('user.wallets.rewards') }}" class="text-decoration-none">
+                        <div class="bb-wallet-card bb-wallet-rewards">
+                            <div class="bb-wallet-label"><span>Rewards Wallet</span><i class="fas fa-gift"></i></div>
+                            <div class="bb-wallet-amount">0 pts</div>
+                            <div class="bb-wallet-meta">Redeemable for discounts, vouchers &amp; travel</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <a href="{{ route('user.wallets.travel-card') }}" class="text-decoration-none">
+                        <div class="bb-wallet-card bb-wallet-travel">
+                            <div class="bb-wallet-label"><span>Travel Card Wallet</span><i class="fas fa-credit-card"></i></div>
+                            <div class="bb-wallet-amount">{{ $bbCurrency }} 0.00</div>
+                            <div class="bb-wallet-meta">Mobile Money Ready (Orange · Smega · MyZaka)</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            {{-- Beyond Borders Quick Actions Strip --}}
+            <div class="row g-3 mt-2">
+                @foreach([
+                    ['fa-qrcode', 'My QR Pass', route('user.refer-earn')],
+                    ['fa-plane-departure', 'Book Travel', url('/services')],
+                    ['fa-mobile-alt', 'Mobile Money', route('user.wallets.travel-card')],
+                    ['fa-file-invoice', 'Invoices', route('user.invoices')],
+                    ['fa-building', 'Corporate Portal', route('beyondborders.corporate')],
+                    ['fa-headset', 'Support', route('user.support-ticket.index')],
+                ] as [$icon, $label, $href])
+                <div class="col-4 col-md-2">
+                    <a href="{{ $href }}" class="bb-quick-btn">
+                        <span class="bb-quick-icon"><i class="fas {{ $icon }}"></i></span>
+                        <span>{{ $label }}</span>
+                    </a>
+                </div>
+                @endforeach
+            </div>
+
             <div class="row row__bscreen">
 
                 <div class="col-xxl-3 col-md-6 col-12 mg-top-30">
