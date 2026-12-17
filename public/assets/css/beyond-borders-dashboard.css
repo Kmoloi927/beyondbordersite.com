@@ -875,6 +875,8 @@ table.dataTable thead th,
 
   .crancy-header__author-img {
     display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     visibility: visible !important;
     opacity: 1 !important;
     margin: 0 !important;
@@ -888,20 +890,26 @@ table.dataTable thead th,
     max-height: 38px !important;
     aspect-ratio: 1 / 1 !important;
     border-radius: 50% !important;
+    background-color: #ffffff !important;
+    border: 2px solid #ffffff !important;
     overflow: hidden !important;
+    box-sizing: border-box !important;
   }
 
   .crancy-header__author-img img {
-    width: 38px !important;
-    height: 38px !important;
-    min-width: 38px !important;
-    max-width: 38px !important;
-    min-height: 38px !important;
-    max-height: 38px !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
     aspect-ratio: 1 / 1 !important;
     border-radius: 50% !important;
+    border: none !important;
     object-fit: cover !important;
+    object-position: center center !important;
     display: block !important;
+    margin: 0 !important;
     visibility: visible !important;
     opacity: 1 !important;
   }

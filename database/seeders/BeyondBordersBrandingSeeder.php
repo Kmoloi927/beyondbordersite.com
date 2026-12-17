@@ -78,13 +78,17 @@ class BeyondBordersBrandingSeeder extends Seeder
         if (Schema::hasTable('footers')) {
             $footerCols = Schema::getColumnListing('footers');
             $footerData = array_intersect_key([
-                'about_us' => 'Travel Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards. Reg: BW000660606.',
+                'about_us' => 'Travel with Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards.',
                 'address' => 'Itowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone, Botswana',
                 'phone' => '+26774412898',
                 'email' => 'reservations@beyondbordersite.com',
                 'facebook' => 'https://www.facebook.com/share/18uoijHYX6/',
                 'instagram' => 'https://www.instagram.com/beyondborderstravela/',
-                'copyright' => '© ' . date('Y') . ' Beyond Borders Travel Agency PTY LTD (BW000660606). All Rights Reserved.',
+                'twitter' => '',
+                'linkedin' => '',
+                'youtube' => '',
+                'pinterest' => '',
+                'copyright' => '© 2026 Beyond Borders Travel Agency PTY LTD. All Rights Reserved. Designed by Mymall AI',
                 'updated_at' => now(),
             ], array_flip($footerCols));
 

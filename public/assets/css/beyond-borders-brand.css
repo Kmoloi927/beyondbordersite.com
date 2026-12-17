@@ -452,7 +452,7 @@ footer .tg-footer-logo img,
   }
 }
 
-/* Footer Logo Flush Top Alignment (0px) with Quick Links Title */
+/* Footer Logo Flush Top Alignment (0px) + Refined Spacing & Elegant Smaller Typography */
 footer .tg-footer-top .row {
   align-items: flex-start !important;
 }
@@ -467,6 +467,26 @@ footer .tg-footer-logo img,
   vertical-align: top !important;
   margin-top: 0 !important;
   padding-top: 0 !important;
+}
+@media (min-width: 992px) {
+  footer .bb-footer-col-spaced {
+    padding-left: 28px !important;
+  }
+}
+footer .tg-footer-widget-title {
+  font-size: 16.5px !important;
+  letter-spacing: 0.01em !important;
+}
+footer .tg-footer-widget p,
+footer .tg-footer-widget li a,
+footer .tg-footer-info li a,
+footer .tg-footer-info li p {
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+footer .tg-footer-copyright span,
+footer .tg-footer-copyright a {
+  font-size: 12px !important;
 }
 
 /* ==========================================================================

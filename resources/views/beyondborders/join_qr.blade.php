@@ -5,7 +5,19 @@
 @endsection
 
 @section('front-content')
-<section class="py-5" style="margin-top: 110px; background: #f6f7fb;">
+<section style="background: linear-gradient(135deg, #1B164F 0%, #2D2677 62%, #4CAEE3 100%); padding: 138px 0 64px;">
+    <div class="container">
+        <div class="text-center text-white mx-auto" style="max-width: 760px;">
+            <span class="bb-hero-badge">PERMANENT MEMBER PROFILE &amp; QR ONBOARDING</span>
+            <h1 class="text-white fw-bold mb-3" style="font-size: clamp(28px, 5vw, 42px);">Join Beyond Borders with QR Code</h1>
+            <p class="mb-0" style="color: rgba(255,255,255,0.90); font-size: 15.5px; line-height: 1.65;">
+                One platform, one permanent digital profile. Scan a Beyond Borders QR code to unlock escrow-protected travel wallets, auto-filled bookings, and referral rewards.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background: #f6f7fb;">
     <div class="container py-4">
         <div class="row justify-content-center">
             <div class="col-lg-9">

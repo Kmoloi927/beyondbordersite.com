@@ -16,40 +16,55 @@
             <div class="row align-items-center">
                 <div class="col-lg-5">
                     <div class="tg-team-details-contant tg-contact-info-wrap mb-30">
-                        <h6 class="mb-15">{{ __('translate.Information') }}:</h6>
-                        <p class="mb-25">{{ __('translate.Brendan Fraser, renowned actor of the silver screen') }}</p>
+                        <h6 class="mb-15" style="color:#1B164F;">Beyond Borders Travel Agency Contacts:</h6>
+                        <p class="mb-25">Travel with Beyond Borders Travel Agency. Pay with Confidence. Reach our reservations, corporate travel, support, or operations desks in Gaborone, Botswana.</p>
                         <div class="tg-team-details-contact-info mb-35">
                             <div class="tg-team-details-contact">
                                 <div class="item">
                                     <span>{{ __('translate.Phone') }} :</span>
-                                    <a href="tel:{{ $contact_us->phone }}">{{ $contact_us->phone }}</a>
+                                    <a href="tel:+26774412898">+267 7441 2898</a>
                                 </div>
                                 <div class="item">
-                                    <span>{{ __('translate.Website') }} : </span>
-                                    <a target="__blank" href="{{ getLink($contact_us->website) }}">{{ $contact_us->website }}</a>
+                                    <span>Company Reg :&nbsp;</span>
+                                    <a href="javascript:void(0);">BW000660606</a>
                                 </div>
                                 <div class="item">
-                                    <span>{{ __('translate.E-mail') }} : </span>
-                                    <a href="mailto:{{ $contact_us->email }}">{{ $contact_us->email }}</a>
+                                    <span>Reservations :&nbsp;</span>
+                                    <a href="mailto:reservations@beyondbordersite.com">reservations@beyondbordersite.com</a>
+                                </div>
+                                <div class="item">
+                                    <span>General Info :&nbsp;</span>
+                                    <a href="mailto:info@beyondbordersite.com">info@beyondbordersite.com</a>
+                                </div>
+                                <div class="item">
+                                    <span>Support &amp; Refunds :&nbsp;</span>
+                                    <a href="mailto:support@beyondbordersite.com">support@beyondbordersite.com</a>
+                                </div>
+                                <div class="item">
+                                    <span>Sales &amp; Partners :&nbsp;</span>
+                                    <a href="mailto:sales@beyondbordersite.com">sales@beyondbordersite.com</a>
+                                </div>
+                                <div class="item">
+                                    <span>Operations :&nbsp;</span>
+                                    <a href="mailto:operations@beyondbordersite.com">operations@beyondbordersite.com</a>
                                 </div>
                                 <div class="item">
                                     <span>{{ __('translate.Address') }} :</span>
-                                    <a href="#"> {{ $contact_us->address }} </a>
+                                    <a href="javascript:void(0);">Itowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone, Botswana</a>
                                 </div>
                             </div>
                         </div>
                         <div class="tg-contact-map h-100">
-                            <iframe id="map" src="{{ html_decode($contact_us->map_code) }}"
+                            <iframe id="map" src="https://maps.google.com/maps?q=iTowers%20CBD%20Gaborone%20Botswana&t=&z=15&ie=UTF8&iwloc=&output=embed"
                                 allowfullscreen=""></iframe>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="tg-contact-content-wrap ml-40 mb-30">
-                        <h3 class="tg-contact-title mb-15">{{ __("translate.Let's connect and get to know") }} <br>
-                            {{ __('translate.each other') }}</h3>
+                        <h3 class="tg-contact-title mb-15" style="color:#1B164F;">Let's Connect &amp; Plan Your Next Journey</h3>
                         <p class="mb-30">
-                            {{ __('translate.Brendan Fraser, renowned actor of the silver screen, has taken on a new') }}
+                            Have a question about destinations, corporate travel accounts, wallets, QR check-ins, or becoming a Beyond Borders partner? Send us a message and our Gaborone team will respond promptly.
                         </p>
                         <div class="tg-contact-form tg-tour-about-review-form">
                             <form id="contact-form" method="POST">

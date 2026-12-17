@@ -67,6 +67,12 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
 
     Route::get('/join', [BeyondBordersController::class, 'joinQr'])->name('beyondborders.join');
     Route::get('/corporate-portal', [BeyondBordersController::class, 'corporatePortal'])->name('beyondborders.corporate');
+    Route::get('/destinations', [\App\Http\Controllers\BeyondBordersPagesController::class, 'destinations'])->name('beyondborders.destinations');
+    Route::get('/destinations/{slug}', [\App\Http\Controllers\BeyondBordersPagesController::class, 'destinationShow'])->name('beyondborders.destinations.show');
+    Route::get('/travel-services', [\App\Http\Controllers\BeyondBordersPagesController::class, 'services'])->name('beyondborders.services');
+    Route::get('/travel-services/{slug}', [\App\Http\Controllers\BeyondBordersPagesController::class, 'serviceShow'])->name('beyondborders.services.show');
+    Route::get('/wallets', [\App\Http\Controllers\BeyondBordersPagesController::class, 'walletsGuide'])->name('beyondborders.wallets');
+    Route::get('/rewards-referrals', [\App\Http\Controllers\BeyondBordersPagesController::class, 'rewardsReferralsGuide'])->name('beyondborders.rewards');
 
     Route::get('/login', function () {
         return redirect()->route('user.login');

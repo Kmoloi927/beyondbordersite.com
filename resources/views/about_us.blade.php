@@ -47,20 +47,22 @@
                     <div class="tg-chose-content mb-35 ml-60">
                         <div class="tg-chose-section-title mb-30">
                             <h5 class="tg-section-subtitle mb-15 wow fadeInUp" data-wow-delay=".3s" data-wow-duration=".1s">
-                                {{ getTranslatedValue($about_us, 'section_subtitle') }}
+                                ABOUT BEYOND BORDERS TRAVEL AGENCY
                             </h5>
-                            <h2 class="mb-15 text-capitalize wow fadeInUp" data-wow-delay=".4s" data-wow-duration=".9s">
-                                {!! strip_tags(getTranslatedValue($about_us, 'section_title')) !!}
+                            <h2 class="mb-15 wow fadeInUp" data-wow-delay=".4s" data-wow-duration=".9s" style="color:#1B164F;">
+                                Travel with Beyond Borders. Pay with Confidence.
                             </h2>
-                            <p class="text-capitalize wow fadeInUp mb-35" data-wow-delay=".5s" data-wow-duration=".9s">
-                                {!! strip_tags(getTranslatedValue($about_us, 'section_description')) !!}
+                            <p class="wow fadeInUp mb-20" data-wow-delay=".5s" data-wow-duration=".9s">
+                                Beyond Borders Travel Agency PTY LTD (Reg: BW000660606) is an online travel agency with inbuilt escrow protection and a permanent digital profile — uniting hotels, car services, safari lodges, medical travel, education travel, investment exploration trips, and corporate travel in one connected ecosystem.
+                            </p>
+                            <p class="wow fadeInUp mb-30" data-wow-delay=".55s" data-wow-duration=".9s">
+                                Book once, and your details auto-fill for every future journey. Manage your Deposit Wallet, Rewards Wallet, and Travel Card Wallet from one dashboard — with transparent protection for both travelers and verified service providers on every trip.
                             </p>
                             <div class="tg-chose-btn wow fadeInUp" data-wow-delay=".8s" data-wow-duration=".9s">
-                                <a href="{{ getTranslatedValue($about_us, 'section_button_link') }}"
+                                <a href="{{ route('beyondborders.destinations') }}"
                                     class="tg-btn tg-btn-switch-animation">
                                     <span class="d-flex align-items-center justify-content-center">
-                                        <span
-                                            class="btn-text">{{ getTranslatedValue($about_us, 'section_button_text') }}</span>
+                                        <span class="btn-text">Explore Destinations</span>
                                         <span class="btn-icon ml-5">
                                             <svg width="21" height="16" viewBox="0 0 21 16" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
@@ -96,21 +98,38 @@
             alt="">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-xl-6 col-lg-7 col-md-9">
+                <div class="col-xl-7 col-lg-8 col-md-10">
                     <div class="tg-chose-section-title text-center mb-35">
                         <h5 class="tg-section-subtitle mb-15 wow fadeInUp" data-wow-delay=".3s" data-wow-duration=".1s">
-                            {{ getTranslatedValue($what_we_do, 'section_subtitle') }}
+                            WHERE TRAVEL MEETS TRUST. WHERE PAYMENTS MEET POSSIBILITY.
                         </h5>
-                        <h2 class="mb-15 text-capitalize wow fadeInUp" data-wow-delay=".4s" data-wow-duration=".9s">
-                            {!! strip_tags(getTranslatedValue($what_we_do, 'section_title')) !!}
+                        <h2 class="mb-15 wow fadeInUp" data-wow-delay=".4s" data-wow-duration=".9s" style="color:#1B164F;">
+                            Our Vision, Mission &amp; Core Values
                         </h2>
-                        <p class="text-capitalize wow fadeInUp mb-35" data-wow-delay=".5s" data-wow-duration=".9s">
-                            {!! strip_tags(getTranslatedValue($what_we_do, 'section_description')) !!}
+                        <p class="wow fadeInUp mb-35" data-wow-delay=".5s" data-wow-duration=".9s">
+                            More than a travel agency and more than a payment platform — Beyond Borders is a single connected ecosystem designed to eliminate risk from cross-border travel transactions.
                         </p>
                     </div>
                 </div>
             </div>
-            @if ($what_we_do?->data_values['slides'] && count($what_we_do->data_values['slides']) > 0)
+            <div class="row">
+                @foreach ([
+                    ['Our Vision', 'To become Africa’s first escrow-backed travel-financial ecosystem — where every QR scan opens verified hotels, cars, safaris, hospitals, universities, and investment opportunities protected by a permanent digital profile.', 'fa-eye'],
+                    ['Our Mission', 'To eliminate risk from cross-border transactions through verified profiles, digital wallets, and automated escrow settlement — enabling travelers to explore with confidence while earning rewards and referrals.', 'fa-bullseye'],
+                    ['Our Core Values', 'Trust, Innovation, Convenience, Transparency, Partnership, and Responsibility guide every booking, partner settlement, corporate travel account, and customer interaction across Botswana and beyond.', 'fa-shield-halved'],
+                ] as $card)
+                    <div class="col-lg-4 col-md-6">
+                        <div class="tg-chose-6-wrap mb-30 h-100">
+                            <span class="icon mb-20 d-inline-flex align-items-center justify-content-center rounded-3" style="width:52px;height:52px;background:rgba(45,38,119,0.10);color:#2D2677;font-size:20px;">
+                                <i class="fa-solid {{ $card[2] }}"></i>
+                            </span>
+                            <h4 class="tg-chose-6-title mb-15" style="color:#1B164F;">{{ $card[0] }}</h4>
+                            <p class="mb-0">{{ $card[1] }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            @if (false)
                 <div class="row">
                     @foreach ($what_we_do?->data_values['slides'] as $key => $slide)
                         <div class="col-lg-4 col-md-6">

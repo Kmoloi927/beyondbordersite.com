@@ -4,13 +4,13 @@
         data-background="{{ asset('frontend/assets/img/shape/home-1-footer-bg.jpeg') }}">
         <div class="container">
             <div class="tg-footer-top pb-40">
-                <div class="row align-items-start">
+                <div class="row align-items-start gx-lg-5">
                     <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
                         <div class="tg-footer-widget mb-40" style="padding-top: 0; margin-top: 0;">
                             <div class="tg-footer-logo mb-20" style="padding-top: 0; margin-top: 0;">
                                 <a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-white.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-white.png')) }}" alt="Beyond Borders Travel Agency"></a>
                             </div>
-                            <p class="mb-20">{{ $footer->about_us }}</p>
+                            <p class="mb-20">Travel with Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards.</p>
                             <div class="tg-footer-form mb-30">
                                 <form action="{{ route('store-newsletter') }}" method="POST">
                                     @csrf
@@ -28,35 +28,35 @@
                             </div>
                             <div class="tg-footer-social">
                                 @if ($footer->facebook)
-                                    <a href="{{ $footer->facebook }}"><i class="fa-brands fa-facebook-f"></i></a>
-                                @endif
-                                @if ($footer->twitter)
-                                    <a href="{{ $footer->twitter }}"><i class="fa-brands fa-twitter"></i></a>
+                                    <a href="{{ $footer->facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                                 @endif
                                 @if ($footer->instagram)
-                                    <a href="{{ $footer->instagram }}"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="{{ $footer->instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                @endif
+                                @if ($footer->twitter)
+                                    <a href="{{ $footer->twitter }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders X"><i class="fa-brands fa-twitter"></i></a>
                                 @endif
                                 @if ($footer->linkedin)
-                                    <a href="{{ $footer->linkedin }}"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="{{ $footer->linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                                 @endif
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                        <div class="tg-footer-widget tg-footer-link ml-80 mb-40">
-                            <h3 class="tg-footer-widget-title mb-25">{{ __('translate.Quick Links') }}</h3>
-                            {!! wp_nav_menu([
-                                'theme_location' => 'footer_menu_1',
-                                'menu_class' => '',
-                                'container' => false,
-                                'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-                                'menu_id' => 'main-nav',
-                            ]) !!}
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 bb-footer-col-spaced">
+                        <div class="tg-footer-widget tg-footer-link mb-40">
+                            <h3 class="tg-footer-widget-title mb-20">{{ __('translate.Quick Links') }}</h3>
+                            <ul>
+                                <li><a href="{{ route('home') }}">Home</a></li>
+                                <li><a href="{{ route('about-us') }}">About Us</a></li>
+                                <li><a href="{{ route('faq') }}">FAQ</a></li>
+                                <li><a href="{{ route('contact-us') }}">Contact Us</a></li>
+                                <li><a href="{{ route('legal.index') }}">Legal &amp; Compliance</a></li>
+                            </ul>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 bb-footer-col-spaced">
                         <div class="tg-footer-widget tg-footer-info mb-40">
-                            <h3 class="tg-footer-widget-title mb-25">{{ __('translate.Information') }}</h3>
+                            <h3 class="tg-footer-widget-title mb-20">{{ __('translate.Information') }}</h3>
                             <ul>
                                 @if ($footer->address)
                                     <li>
@@ -107,16 +107,16 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 bb-footer-col-spaced">
                         <div class="tg-footer-widget tg-footer-link mb-40">
-                            <h3 class="tg-footer-widget-title mb-25">{{ __('translate.Utility Pages') }}</h3>
-                            {!! wp_nav_menu([
-                                'theme_location' => 'footer_menu_2',
-                                'menu_class' => '',
-                                'container' => false,
-                                'items_wrap' => '<ul id="%1$s" class="%2$s">%3$s</ul>',
-                                'menu_id' => 'main-nav',
-                            ]) !!}
+                            <h3 class="tg-footer-widget-title mb-20">Explore</h3>
+                            <ul>
+                                <li><a href="{{ route('beyondborders.destinations') }}">Destinations</a></li>
+                                <li><a href="{{ route('beyondborders.services') }}">Services</a></li>
+                                <li><a href="{{ route('beyondborders.wallets') }}">Funds / Wallets</a></li>
+                                <li><a href="{{ route('beyondborders.rewards') }}">Rewards &amp; Referrals</a></li>
+                                <li><a href="{{ route('beyondborders.join') }}">Member Profile</a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -136,7 +136,7 @@
                     <a href="{{ route('legal.show', 'cookie-policy') }}" style="color:rgba(255,255,255,0.82);text-decoration:none;">Cookies</a>
                 </div>
                 <span>
-                    {{ $footer->copyright }} &middot; Reg: BW000660606
+                    &copy; 2026 Beyond Borders Travel Agency PTY LTD. All Rights Reserved. Designed by Mymall AI
                 </span>
             </div>
         </div>

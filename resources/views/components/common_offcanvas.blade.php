@@ -23,19 +23,19 @@
         </div>
         <div class="offCanvas__social-icon mt-30">
             @if ($footer->facebook)
-                <a href="{{ $footer->facebook }}"><i class="fab fa-facebook-f"></i></a>
-            @endif
-            @if ($footer->twitter)
-                <a href="{{ $footer->twitter }}"><i class="fab fa-twitter"></i></a>
+                <a href="{{ $footer->facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders Facebook"><i class="fab fa-facebook-f"></i></a>
             @endif
             @if ($footer->instagram)
-                <a href="{{ $footer->instagram }}"><i class="fab fa-instagram"></i></a>
+                <a href="{{ $footer->instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Beyond Borders Instagram"><i class="fab fa-instagram"></i></a>
+            @endif
+            @if ($footer->twitter)
+                <a href="{{ $footer->twitter }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
             @endif
             @if ($footer->linkedin)
-                <a href="{{ $footer->linkedin }}"><i class="fab fa-linkedin-in"></i></a>
+                <a href="{{ $footer->linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
             @endif
             @if ($footer->youtube)
-                <a href="{{ $footer->youtube }}"><i class="fab fa-youtube"></i></a>
+                <a href="{{ $footer->youtube }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
             @endif
         </div>
     </div>
