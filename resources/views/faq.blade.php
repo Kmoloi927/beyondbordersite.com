@@ -13,7 +13,7 @@
             <span class="bb-hero-badge">HELP &amp; TRANSPARENCY CENTER</span>
             <h1 class="text-white fw-bold mb-3" style="font-size: clamp(28px, 5vw, 42px);">Frequently Asked Questions</h1>
             <p class="mb-0" style="color: rgba(255,255,255,0.90); font-size: 15.5px; line-height: 1.65;">
-                Clear, verified answers covering bookings, permanent digital profiles, digital wallets, escrow protection, QR check-in, referrals, refunds, and corporate travel under Beyond Borders Travel Agency PTY LTD (Reg: BW000660606).
+                Clear, verified answers covering bookings, permanent digital profiles, digital wallets, escrow protection, QR check-in, referrals, refunds, and corporate travel under Beyond Borders Travel Agency PTY LTD.
             </p>
         </div>
     </div>
@@ -27,7 +27,7 @@
                     $bbFaqs = [
                         [
                             'q' => 'What is Beyond Borders Travel Agency and how does the platform work?',
-                            'a' => 'Beyond Borders Travel Agency PTY LTD (Reg: BW000660606) is a connected travel-commerce and digital wallet platform headquartered in Gaborone, Botswana. Our 6-step connected journey unites: (1) Registering a permanent digital profile (including via QR code), (2) Loading funds into your Deposit Wallet, (3) Booking verified hotels, cars, flights, safaris, medical, education, investment, or sports travel, (4) Presenting your Check-In QR code upon arrival, (5) Automated partner settlement after verified service delivery, and (6) Earning loyalty and referral rewards.',
+                            'a' => 'Beyond Borders Travel Agency PTY LTD is a connected travel-commerce and digital wallet platform headquartered in Gaborone, Botswana. Our 6-step connected journey unites: (1) Registering a permanent digital profile (including via QR code), (2) Loading funds into your Deposit Wallet, (3) Booking verified hotels, cars, flights, safaris, medical, education, investment, or sports travel, (4) Presenting your Check-In QR code upon arrival, (5) Automated partner settlement after verified service delivery, and (6) Earning loyalty and referral rewards.',
                         ],
                         [
                             'q' => 'What is a Permanent Digital Profile and why do I need eKYC verification?',

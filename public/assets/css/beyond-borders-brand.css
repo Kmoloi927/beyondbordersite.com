@@ -469,9 +469,22 @@ footer .tg-footer-logo img,
   padding-top: 0 !important;
 }
 @media (min-width: 992px) {
-  footer .bb-footer-col-spaced {
-    padding-left: 28px !important;
+  footer .tg-footer-top .row > div:first-child {
+    padding-right: 28px !important;
   }
+  footer .bb-footer-col-spaced {
+    padding-left: 36px !important;
+  }
+}
+
+/* Tightly-Cropped 215px Logo Inside Main Menu Hamburger Sidebars (Offcanvas & Mobile Drawer) */
+.offCanvas__logo img,
+.tgmobile__menu .nav-logo img {
+  width: 205px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
 }
 footer .tg-footer-widget-title {
   font-size: 16.5px !important;
