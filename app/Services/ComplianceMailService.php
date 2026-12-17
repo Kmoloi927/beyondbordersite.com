@@ -339,4 +339,99 @@ class ComplianceMailService
             ],
         ]);
     }
+
+    /**
+     * Contact Form Compliance Pipeline:
+     * 1. Smart-routes inquiry to Support, Sales, or Info desk based on topic.
+     * 2. Sends branded auto-acknowledgement (with Ticket Ref & 24h SLA) to the sender.
+     * 3. Sends branded internal alert (with 1-click Reply-To sender + hidden BCC) to the assigned desk.
+     */
+    public function sendContactInquiryPipeline(object $contactMessage): array
+    {
+        $ticketRef = 'BB-INQ-' . now()->format('Y') . '-' . str_pad((string) $contactMessage->id, 5, '0', STR_PAD_LEFT);
+        $haystack = strtolower(($contactMessage->subject ?? '') . ' ' . ($contactMessage->message ?? ''));
+
+        if (preg_match('/refund|cancel|dispute|wallet|ekyc|kyc|complaint|date change|support|fraud|locked/', $haystack)) {
+            $deskLabel = 'Customer Support & Disputes Desk';
+            $deskEmail = config('beyond_borders_mail.mailboxes.support');
+            $deskBcc = [config('beyond_borders_mail.mailboxes.operations')];
+        } elseif (preg_match('/corporate|company|partner|hotel|lodge|booking|quote|group|sports|investment|safari|flight|car/', $haystack)) {
+            $deskLabel = 'Reservations, Corporate & Sales Desk';
+            $deskEmail = config('beyond_borders_mail.mailboxes.sales');
+            $deskBcc = [config('beyond_borders_mail.mailboxes.info')];
+        } else {
+            $deskLabel = 'General Inquiries Desk';
+            $deskEmail = config('beyond_borders_mail.mailboxes.info');
+            $deskBcc = [config('beyond_borders_mail.mailboxes.support')];
+        }
+
+        $timestamp = now()->timezone(config('beyond_borders_mail.company.timezone'))->format('d M Y, H:i') . ' CAT';
+
+        // 1. Auto-Acknowledgement to Sender
+        $userAck = $this->dispatch([
+            'idempotency_key' => 'contact_ack:' . $contactMessage->id,
+            'event_type' => 'contact_auto_ack',
+            'booking_ref' => $ticketRef,
+            'from' => config('beyond_borders_mail.mailboxes.info'),
+            'to' => (string) $contactMessage->email,
+            'bcc' => [],
+            'reply_to' => config('beyond_borders_mail.mailboxes.support'),
+            'subject' => "We Received Your Inquiry ({$ticketRef}) — Beyond Borders Travel Agency",
+            'view_data' => [
+                'statusLabel' => 'Inquiry Received',
+                'statusColor' => '#4CAEE3',
+                'headline' => 'Thank You for Contacting Beyond Borders',
+                'recipientName' => (string) $contactMessage->name,
+                'intro' => "We have logged your message under reference {$ticketRef} and routed it to our {$deskLabel}. Under our Complaints & Support SLA, a specialist will respond within 24 hours.",
+                'receiptRows' => [
+                    'Ticket Reference' => $ticketRef,
+                    'Assigned Desk' => $deskLabel,
+                    'Subject' => (string) $contactMessage->subject,
+                    'Received At' => $timestamp,
+                    'Message Preview' => \Illuminate\Support\Str::limit(strip_tags((string) $contactMessage->message), 140),
+                ],
+                'ctaText' => 'Visit Frequently Asked Questions',
+                'ctaUrl' => rtrim(config('app.url'), '/') . '/faq',
+                'ctaColor' => '#2D2677',
+                'footerNote' => 'For urgent travel assistance, call +267 7441 2898 or reply directly to support@beyondbordersite.com quoting your Ticket Reference.',
+            ],
+        ]);
+
+        // 2. Internal Desk Notification (1-click Reply-To customer + hidden BCC)
+        $deskAlert = $this->dispatch([
+            'idempotency_key' => 'contact_desk:' . $contactMessage->id,
+            'event_type' => 'contact_desk_alert',
+            'booking_ref' => $ticketRef,
+            'from' => config('beyond_borders_mail.mailboxes.info'),
+            'to' => $deskEmail,
+            'bcc' => $deskBcc,
+            'reply_to' => (string) $contactMessage->email,
+            'subject' => "[{$ticketRef}] New Website Inquiry: " . $contactMessage->subject,
+            'view_data' => [
+                'statusLabel' => $deskLabel,
+                'statusColor' => '#F58220',
+                'headline' => 'New Customer Inquiry Received',
+                'intro' => 'A new message was submitted through the Beyond Borders Contact Us page. Reply directly to this email to respond to the customer.',
+                'receiptRows' => [
+                    'Ticket Reference' => $ticketRef,
+                    'Sender Name' => (string) $contactMessage->name,
+                    'Sender Email' => (string) $contactMessage->email,
+                    'Sender Phone' => (string) ($contactMessage->phone ?: 'Not provided'),
+                    'Subject' => (string) $contactMessage->subject,
+                    'Submitted At' => $timestamp,
+                    'Message' => strip_tags((string) $contactMessage->message),
+                ],
+                'ctaText' => 'View in Admin Contact Messages',
+                'ctaUrl' => rtrim(config('app.url'), '/') . '/admin/contact-message',
+                'ctaColor' => '#2D2677',
+            ],
+        ]);
+
+        return [
+            'ticket_ref' => $ticketRef,
+            'desk' => $deskEmail,
+            'user_ack' => $userAck,
+            'desk_alert' => $deskAlert,
+        ];
+    }
 }

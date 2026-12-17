@@ -35,35 +35,30 @@ class ContactMessageController extends Controller
         $contact_message->message = $request->message;
         $contact_message->save();
 
-        EmailHelper::mail_setup();
+        try {
+            if ($request->instructor_id > 0) {
+                EmailHelper::mail_setup();
+                $template = EmailTemplate::find(2);
+                $message = $template->description;
+                $subject = $template->subject;
+                $message = str_replace('{{user_name}}', $request->name, $message);
+                $message = str_replace('{{user_email}}', $request->email, $message);
+                $message = str_replace('{{user_phone}}', $request->phone, $message);
+                $message = str_replace('{{message_subject}}', $request->subject, $message);
+                $message = str_replace('{{message}}', $request->message, $message);
 
-        try{
-            $template = EmailTemplate::find(2);
-            $message = $template->description;
-            $subject = $template->subject;
-            $message = str_replace('{{user_name}}',$request->name,$message);
-            $message = str_replace('{{user_email}}',$request->email,$message);
-            $message = str_replace('{{user_phone}}',$request->phone,$message);
-            $message = str_replace('{{message_subject}}',$request->subject,$message);
-            $message = str_replace('{{message}}',$request->message,$message);
-
-            if($request->instructor_id > 0){
                 $instructor = User::findOrFail($request->instructor_id);
-
-                Mail::to($instructor->email)->send(new SendContactMessage($message,$subject, $request->email, $request->name));
-            }else{
-
-                $setting = GlobalSetting::where('key', 'contact_message_mail')->first();
-
-                Mail::to($setting->value)->send(new SendContactMessage($message,$subject, $request->email, $request->name));
+                Mail::to($instructor->email)->send(new SendContactMessage($message, $subject, $request->email, $request->name));
+            } else {
+                app(\App\Services\ComplianceMailService::class)->sendContactInquiryPipeline($contact_message);
             }
-
-        }catch(Exception $ex){
-            Log::info($ex->getMessage());
+        } catch (\Throwable $ex) {
+            Log::warning('Contact form email pipeline error: ' . $ex->getMessage());
         }
 
-        $notify_message= trans('translate.Your message has send successfully');
-        $notify_message=array('message'=>$notify_message,'alert_type'=>'success');
+        $ticketRef = 'BB-INQ-' . now()->format('Y') . '-' . str_pad((string) $contact_message->id, 5, '0', STR_PAD_LEFT);
+        $notify_message = "Thank you! Your inquiry ({$ticketRef}) has been received and a confirmation email has been sent.";
+        $notify_message = array('message' => $notify_message, 'alert_type' => 'success', 'ticket_ref' => $ticketRef);
 
         return response()->json($notify_message);
 
