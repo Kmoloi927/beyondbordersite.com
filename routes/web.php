@@ -44,8 +44,10 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
     Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
     Route::get('/pricing', [HomeController::class, 'pricing'])->name('pricing');
 
-    Route::get('/privacy-policy', [HomeController::class, 'privacy_policy'])->name('privacy-policy');
-    Route::get('/terms-conditions', [HomeController::class, 'terms_conditions'])->name('terms-conditions');
+    Route::get('/legal', [\App\Http\Controllers\LegalPolicyController::class, 'index'])->name('legal.index');
+    Route::get('/legal/{slug}', [\App\Http\Controllers\LegalPolicyController::class, 'show'])->name('legal.show');
+    Route::get('/privacy-policy', fn () => app(\App\Http\Controllers\LegalPolicyController::class)->show('privacy-policy'))->name('privacy-policy');
+    Route::get('/terms-conditions', fn () => app(\App\Http\Controllers\LegalPolicyController::class)->show('terms-and-conditions'))->name('terms-conditions');
 
     Route::get('/custom-page/{slug}', [HomeController::class, 'custom_page'])->name('custom-page');
 
@@ -167,7 +169,9 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
 
 Route::group(['as' => 'admin.', 'prefix' => 'admin'], function () {
 
-    Route::get('login', [LoginController::class, 'custom_login_page'])->name('login');
+    Route::get('login', function () {
+        return redirect()->route('user.login');
+    })->name('login');
     Route::post('store-login', [LoginController::class, 'store_login'])->middleware('throttle:5,1')->name('store-login');
     Route::post('logout', [LoginController::class, 'admin_logout'])->name('logout');
 

@@ -7,10 +7,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 		<!-- Site Title -->
-		<title>{{ __('translate.Login') }}</title>
+		<title>Beyond Borders Travel Agency — Super Admin Login</title>
 
 		<!-- Fav Icon -->
-		<link rel="icon" href="{{ asset($general_setting->favicon) }}">
+		<link rel="icon" href="{{ asset('uploads/brand/favicon.png') }}">
 
         <!--  Stylesheet -->
 		<link rel="stylesheet" href="{{ asset('/backend/css/bootstrap.min.css') }}">
@@ -21,6 +21,39 @@
 		<link rel="stylesheet" href="{{ asset('backend/css/style.css') }}">
 		<link rel="stylesheet" href="{{ asset('backend/css/dev.css') }}">
         <link rel="stylesheet" href="{{ asset('global/toastr/toastr.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/beyond-borders-dashboard.css') }}?v={{ filemtime(public_path('assets/css/beyond-borders-dashboard.css')) }}">
+        <style>
+            .bb-admin-login-banner {
+                background: linear-gradient(145deg, #1B164F 0%, #2D2677 58%, #4CAEE3 100%) !important;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 48px 36px;
+                color: #ffffff;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .bb-admin-login-banner::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, #4CAEE3 0%, #D62884 55%, #F58220 100%);
+            }
+            .bb-admin-login-logo {
+                max-height: 110px;
+                width: auto;
+                margin-bottom: 24px;
+            }
+            .crancy-wc__logo img {
+                max-height: 76px !important;
+                width: auto !important;
+            }
+        </style>
 
 
 	</head>
@@ -32,16 +65,17 @@
 				<div class="crancy-wc__form">
 					<!-- Welcome Banner -->
 					<div class="crancy-wc__form--middle">
-                        <div class="crancy-wc__banner crancy-bg-cover">
-                            <div class="crancy-wc__banner--img w-100 h-100">
-                                <img src="{{ asset($general_setting->admin_login) }}" alt="#" class="w-100 h-100">
-                            </div>
-
+                        <div class="crancy-wc__banner bb-admin-login-banner">
+                            <img src="{{ asset('uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders Travel Agency" class="bb-admin-login-logo">
+                            <h3 style="color:#ffffff;font-weight:800;font-size:26px;margin-bottom:12px;">TRAVEL BEYOND BORDERS.</h3>
+                            <p style="color:rgba(255,255,255,0.88);max-width:360px;font-size:14.5px;line-height:1.6;">
+                                Administrative Control Portal for Beyond Borders Travel Agency PTY LTD (Reg: BW000660606). Authorized personnel only.
+                            </p>
                         </div>
 						<div class="crancy-wc__form-inner-flex">
 						<div class="crancy-wc__form-inner">
 							<div class="crancy-wc__logo">
-								<a href="{{ route('home') }}"><img src="{{ asset($general_setting->secondary_logo) }}" alt="#"></a>
+								<a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency"></a>
 							</div>
 
 							<div class="crancy-wc__form-inside-df">
@@ -51,8 +85,8 @@
 
 										@if ($has_super_admin)
 											<div class="crancy-wc__heading pd-btm-20">
-												<h3 class="crancy-wc__form-title crancy-wc__form-title__one m-0">{{ __('translate.Login Here') }}</h3>
-												<p>{{ __('translate.Welcome to Tourex Admin Panel') }}</p>
+												<h3 class="crancy-wc__form-title crancy-wc__form-title__one m-0" style="color:#1B164F;">{{ __('Super Admin Sign In') }}</h3>
+												<p>{{ __('Beyond Borders Travel Agency Administration') }}</p>
 											</div>
 											<!-- Sign in Form -->
 											<form class="crancy-wc__form-main" action="{{ route('admin.store-login') }}" method="post">

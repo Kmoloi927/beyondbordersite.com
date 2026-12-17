@@ -2,8 +2,8 @@
     <nav class="tgmobile__menu-box">
         <div class="close-btn"><i class="fa-solid fa-xmark"></i></div>
         <div class="nav-logo">
-            <a href="{{ route('home') }}"><img src="{{ asset($general_setting->secondary_logo) }}"
-                    alt="logo"></a>
+            <a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-color.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-color.png')) }}"
+                    alt="Beyond Borders Travel Agency" style="width: 195px; max-width: 100%; height: auto; object-fit: contain;"></a>
         </div>
         <div class="tgmobile__menu-outer">
             <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->

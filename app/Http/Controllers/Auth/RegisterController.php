@@ -105,6 +105,12 @@ class RegisterController extends Controller
             Log::info('Register mail : '. $ex->getMessage());
         }
 
+        try {
+            app(\App\Services\ComplianceMailService::class)->sendWelcomeMember($user, $request->input('referral_code'));
+        } catch (\Throwable $ex) {
+            Log::warning('Compliance welcome mail failed: ' . $ex->getMessage());
+        }
+
 
         $notify_message = trans('translate.Account created successful, a verification link has been send to your mail, please verify it');
         $notify_message = array('message' => $notify_message, 'alert-type' => 'success');

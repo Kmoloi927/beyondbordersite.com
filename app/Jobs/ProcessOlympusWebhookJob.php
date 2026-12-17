@@ -2,6 +2,8 @@
 
 namespace App\Jobs;
 
+use App\Models\User;
+use App\Services\ComplianceMailService;
 use App\Services\FinancialGateway\OlympusPayGateway;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -22,7 +24,7 @@ class ProcessOlympusWebhookJob implements ShouldQueue
     {
     }
 
-    public function handle(OlympusPayGateway $gateway): void
+    public function handle(OlympusPayGateway $gateway, ComplianceMailService $complianceMail): void
     {
         $row = DB::table('olympus_webhook_events')->where('event_key', $this->eventKey)->first();
         if (!$row || $row->processed_at !== null) {
@@ -38,9 +40,9 @@ class ProcessOlympusWebhookJob implements ShouldQueue
         $data = is_array($payload['data'] ?? null) ? $payload['data'] : [];
 
         match ($type) {
-            'payment.succeeded', 'payment.failed' => $this->handlePaymentEvent($gateway, $data),
-            'payment.refunded' => $this->handleRefundEvent($data),
-            'payout.completed', 'payout.failed' => $this->handlePayoutEvent($data),
+            'payment.succeeded', 'payment.failed' => $this->handlePaymentEvent($gateway, $complianceMail, $data),
+            'payment.refunded' => $this->handleRefundEvent($complianceMail, $data),
+            'payout.completed', 'payout.failed' => $this->handlePayoutEvent($complianceMail, $data),
             'wallet.created', 'wallet.status_changed' => $this->handleWalletEvent($gateway, $data),
             'wallet.transaction.posted' => $this->handleWalletMovementEvent($gateway, $data),
             default => Log::info('Acknowledged unhandled Olympus Pay webhook event type', ['type' => $type, 'event_key' => $this->eventKey]),
@@ -51,7 +53,7 @@ class ProcessOlympusWebhookJob implements ShouldQueue
             ->update(['processed_at' => now()]);
     }
 
-    private function handlePaymentEvent(OlympusPayGateway $gateway, array $data): void
+    private function handlePaymentEvent(OlympusPayGateway $gateway, ComplianceMailService $complianceMail, array $data): void
     {
         $paymentId = (string) ($data['id'] ?? '');
         if ($paymentId === '') {
@@ -96,6 +98,17 @@ class ProcessOlympusWebhookJob implements ShouldQueue
                     'expected_currency' => $link->currency,
                     'actual_currency' => $currency,
                 ]);
+                $complianceMail->sendComplianceAlert(
+                    $this->eventKey,
+                    'Payment Amount / Currency Mismatch Detected',
+                    'A settled payment did not match the expected operational link record and was held for manual reconciliation.',
+                    [
+                        'Payment Ref' => $paymentId,
+                        'Link Ref' => (string) $linkId,
+                        'Expected' => strtoupper($link->currency) . ' ' . number_format(((int) $link->amount_minor) / 100, 2),
+                        'Received' => $currency . ' ' . number_format($amountMinor / 100, 2),
+                    ]
+                );
                 return;
             }
 
@@ -114,22 +127,47 @@ class ProcessOlympusWebhookJob implements ShouldQueue
                     'confirmed_payment_id' => $link->confirmed_payment_id,
                     'duplicate_payment_id' => $paymentId,
                 ]);
+                $complianceMail->sendComplianceAlert(
+                    $this->eventKey . ':dup',
+                    'Duplicate Payment Detected on Confirmed Link',
+                    'A second payment succeeded on an already-confirmed payment link. Review for refund processing.',
+                    [
+                        'Link Ref' => (string) $linkId,
+                        'Original Payment' => (string) $link->confirmed_payment_id,
+                        'Duplicate Payment' => $paymentId,
+                    ]
+                );
+                return;
+            }
+
+            // Dispatch verified branded email receipt with hidden compliance BCC
+            $member = !empty($link->user_id) ? User::find($link->user_id) : null;
+            if ($member) {
+                $complianceMail->sendDepositConfirmed($member, [
+                    'event_id' => $this->eventKey,
+                    'tx_ref' => $paymentId,
+                    'currency' => $currency,
+                    'amount_major' => $amountMinor / 100,
+                    'wallet_mask' => 'Deposit Wallet',
+                ]);
             }
         }
     }
 
-    private function handleRefundEvent(array $data): void
+    private function handleRefundEvent(ComplianceMailService $complianceMail, array $data): void
     {
         $paymentId = (string) ($data['id'] ?? $data['payment_id'] ?? '');
         $refundId = (string) ($data['refund_id'] ?? '');
+        $refundAmountMinor = (int) ($data['refund_amount'] ?? 0);
+        $currency = strtoupper((string) ($data['currency'] ?? 'BWP'));
 
         if ($refundId !== '' && $paymentId !== '') {
             DB::table('olympus_mirror_refunds')->updateOrInsert(
                 ['id' => $refundId],
                 [
                     'payment_id' => $paymentId,
-                    'amount_minor' => (int) ($data['refund_amount'] ?? 0),
-                    'currency' => strtoupper((string) ($data['currency'] ?? 'BWP')),
+                    'amount_minor' => $refundAmountMinor,
+                    'currency' => $currency,
                     'status' => 'completed',
                     'fully_refunded' => (bool) ($data['fully_refunded'] ?? false),
                     'created_at_src' => $data['created_at'] ?? null,
@@ -148,26 +186,57 @@ class ProcessOlympusWebhookJob implements ShouldQueue
                     'last_synced_at' => now(),
                 ]);
         }
+
+        if ($paymentId !== '') {
+            $link = DB::table('olympus_links')->where('confirmed_payment_id', $paymentId)->first();
+            $member = ($link && !empty($link->user_id)) ? User::find($link->user_id) : null;
+            if ($member) {
+                $complianceMail->sendRefundProcessed($member, [
+                    'event_id' => $this->eventKey,
+                    'refund_ref' => $refundId ?: $paymentId,
+                    'currency' => $currency,
+                    'amount_major' => $refundAmountMinor / 100,
+                    'fully_refunded' => !empty($data['fully_refunded']),
+                ]);
+            }
+        }
     }
 
-    private function handlePayoutEvent(array $data): void
+    private function handlePayoutEvent(ComplianceMailService $complianceMail, array $data): void
     {
         $payoutId = (string) ($data['id'] ?? '');
         if ($payoutId === '') {
             return;
         }
 
+        $status = (string) ($data['status'] ?? 'unknown');
+        $amountMinor = (int) ($data['amount'] ?? 0);
+        $currency = strtoupper((string) ($data['currency'] ?? 'BWP'));
+
         DB::table('olympus_mirror_payouts')->updateOrInsert(
             ['source_id' => $payoutId],
             [
-                'status' => (string) ($data['status'] ?? 'unknown'),
-                'amount_minor' => (int) ($data['amount'] ?? 0),
-                'currency' => strtoupper((string) ($data['currency'] ?? 'BWP')),
+                'status' => $status,
+                'amount_minor' => $amountMinor,
+                'currency' => $currency,
                 'failure_reason' => $data['failure_reason'] ?? null,
                 'raw' => json_encode($data),
                 'last_synced_at' => now(),
             ]
         );
+
+        if ($status === 'failed') {
+            $complianceMail->sendComplianceAlert(
+                $this->eventKey . ':payout_failed',
+                'Partner Payout Settlement Failed',
+                'A merchant payout returned failed status and requires Operations review.',
+                [
+                    'Payout Ref' => $payoutId,
+                    'Amount' => $currency . ' ' . number_format($amountMinor / 100, 2),
+                    'Status' => $status,
+                ]
+            );
+        }
     }
 
     private function handleWalletEvent(OlympusPayGateway $gateway, array $data): void

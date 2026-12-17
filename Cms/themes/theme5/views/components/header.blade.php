@@ -45,14 +45,12 @@
 <!-- header-area -->
 <header class="tg-header-height">
     <div class="tg-header__area tg-header-lg-space z-index-999 tg-transparent" id="header-sticky">
-        <div class="container">
+        <div class="container-fluid px-3 px-xl-4">
             <div class="row align-items-center">
                 <div class="col-xl-3 col-lg-4 col-6">
                     <div class="logo">
-                        <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset($general_setting->logo ?: 'uploads/brand/logo-agency-white.png') }}"
+                        <a class="logo-1" href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-white.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-white.png')) }}"
                                 alt="Beyond Borders Travel Agency"></a>
-                        <a class="logo-2 d-none" href="{{ route('home') }}"><img
-                                src="{{ asset($general_setting->secondary_logo ?: 'uploads/brand/logo-agency-color.png') }}" alt="Beyond Borders Travel Agency"></a>
                     </div>
                 </div>
                 <div class="col-xl-6 d-none d-xl-flex justify-content-center">
@@ -65,6 +63,14 @@
                 <div class="col-xl-3 col-lg-8 col-6">
                     <div class="tgmenu__wrap tg-menu-3-wrap d-flex align-items-center justify-content-end">
                         <div class="tg-menu-right-action tg-menu-right-action-3 d-flex align-items-center justify-content-end">
+                            <div class="tg-header-contact-info d-none d-xl-flex align-items-center">
+                                <span class="tg-header-contact-icon mr-5">
+                                    <i class="fa-solid fa-phone" style="font-size:13px;color:#4CAEE3;"></i>
+                                </span>
+                                <div class="tg-header-contact-number">
+                                    <a href="tel:{{ $footer->phone ?? '+26774412898' }}">{{ $footer->phone ?? '+26774412898' }}</a>
+                                </div>
+                            </div>
                             <button class="search-button search-open-btn d-none d-md-block">
                                 <svg width="19" height="18" viewBox="0 0 19 18" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -77,7 +83,7 @@
                             <div class="tg-header-cart p-relative">
                                 @include('components.cart')
                             </div>
-                            <div class="tg-header-btn ms-3 ms-sm-4">
+                            <div class="tg-header-btn">
                                 @guest('web')
                                     <a class="tg-btn-header" href="{{ route('user.login') }}">
                                         <span class="d-none">

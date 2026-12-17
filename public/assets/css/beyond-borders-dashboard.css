@@ -5,7 +5,13 @@ body#crancy-dark-light,
   background-color: #ffffff !important;
 }
 
-/* Solid Dark Blue Full-Height Left Sidebar */
+/* Solid Dark Blue Full-Height Fixed Left Sidebar (Docked Below App Bar, No Collapse Button) */
+#crancy__sicon,
+.crancy__sicon,
+.crancy__sicon.close-icon {
+  display: none !important;
+}
+
 .crancy-smenu,
 .crancy-smenu .admin-menu {
   background-color: #1B164F !important;
@@ -13,24 +19,116 @@ body#crancy-dark-light,
   border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 
+@media (min-width: 1200px) {
+  .crancy-smenu,
+  .crancy-smenu.crancy-close {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 264px !important;
+    min-width: 264px !important;
+    max-width: 264px !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    transform: none !important;
+    z-index: 1030 !important;
+  }
+
+  .crancy-smenu .admin-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  .crancy-smenu .logo {
+    flex: 0 0 120px !important;
+    position: relative !important;
+    z-index: 20 !important;
+  }
+
+  .crancy-smenu .admin-menu__one {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    margin-top: 0 !important;
+    padding-top: 14px !important;
+    padding-bottom: 40px !important;
+  }
+
+  header.crancy-header,
+  header.crancy-header.crancy-close {
+    position: fixed !important;
+    top: 0 !important;
+    left: 264px !important;
+    right: 0 !important;
+    width: calc(100% - 264px) !important;
+    min-height: 120px !important;
+    height: 120px !important;
+    z-index: 1025 !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .crancy-adashboard,
+  .crancy-adashboard.crancy-close {
+    margin-left: 264px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-top: 136px !important;
+    width: calc(100% - 264px) !important;
+    max-width: calc(100% - 264px) !important;
+    overflow-x: hidden !important;
+  }
+
+  .crancy-adashboard .container,
+  .crancy-adashboard .container__bscreen {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
 .crancy-smenu .logo {
   background-color: #2D2677 !important;
-  min-height: 116px !important;
+  min-height: 120px !important;
+  height: 120px !important;
+  padding: 8px 10px !important;
   display: flex !important;
   align-items: center !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  justify-content: center !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .crancy-smenu .crancy-logo,
 .crancy-smenu .crancy-logo img {
-  width: auto !important;
-  max-width: 245px !important;
+  width: 215px !important;
+  max-width: 215px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 
-.crancy-smenu .crancy-logo img {
-  height: 94px !important;
-  max-height: 94px !important;
-  object-fit: contain !important;
+.crancy-smenu .admin-menu__one {
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+/* Fix Gray Section Headings ("Booking Services", etc.) in Left Sidebar */
+.crancy-smenu .admin-menu__title,
+.crancy-smenu h4.admin-menu__title {
+  color: #4CAEE3 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 14px 12px 6px !important;
+  margin: 0 !important;
+  opacity: 1 !important;
 }
 
 /* White text & icons in Left Sidebar */
@@ -48,39 +146,129 @@ body#crancy-dark-light,
 
 .crancy-smenu .menu-bar__one li a {
   border-radius: 10px !important;
+  padding: 11px 12px !important;
   transition: background-color 0.18s ease !important;
 }
 
 .crancy-smenu .menu-bar__one li a:hover,
 .crancy-smenu .menu-bar__one li.active > a {
-  background-color: rgba(255, 255, 255, 0.15) !important;
+  background-color: rgba(76, 174, 227, 0.20) !important;
   border-left: 3px solid #4CAEE3 !important;
 }
 
+/* Brand-Colored Flush Sub-Menus (No Gray, No Left Whitespace, Orange Highlight Text) */
+.crancy-smenu .crancy__dropdown {
+  margin: 4px 0 8px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
 .crancy-smenu .menu-bar__one-dropdown {
-  background-color: rgba(0, 0, 0, 0.18) !important;
-  border-radius: 8px;
+  background-color: #251F68 !important;
+  border-left: 3px solid #4CAEE3 !important;
+  border-radius: 10px !important;
+  margin: 0 !important;
+  padding: 6px !important;
+  list-style: none !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown li {
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown li a {
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border-left: none !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  color: rgba(255, 255, 255, 0.90) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown li a::before,
+.crancy-smenu .menu-bar__one-dropdown li::before {
+  display: none !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown li a:hover,
+.crancy-smenu .menu-bar__one-dropdown li.active > a {
+  background: rgba(245, 130, 32, 0.14) !important;
+  color: #F58220 !important;
+  border-left: none !important;
+}
+
+.crancy-smenu .menu-bar__one-dropdown li a:hover .menu-bar__name,
+.crancy-smenu .menu-bar__one-dropdown li.active > a .menu-bar__name,
+.crancy-smenu .menu-bar__one-dropdown li a:hover span,
+.crancy-smenu .menu-bar__one-dropdown li.active > a span {
+  color: #F58220 !important;
+  font-weight: 700 !important;
 }
 
 /* Solid Royal Blue Top App Bar */
 header.crancy-header,
 .crancy-header__inner {
   background-color: #2D2677 !important;
-  min-height: 116px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  min-height: 120px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .crancy-header__title,
 .crancy-header__text,
 .crancy-header__author-title,
 .crancy-header__author-text,
+.crancy-header .profile-switcher-wrapper .text,
 .crancy-header a,
 .crancy-header i {
   color: #ffffff !important;
 }
 
 .crancy-header__text {
-  opacity: 0.82;
+  opacity: 0.84;
+}
+
+/* Top App Bar Right-Side Action Icons — Brand Purple (Upstate) -> Brand Orange (Downstate/Hover) */
+header.crancy-header .crancy-header__options .crancy-header__single a.crancy-header__blink,
+header.crancy-header .crancy-header__options .crancy-header__settings a.crancy-header__blink,
+header.crancy-header .crancy-header__blink {
+  background-color: #D62884 !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 12px rgba(214, 40, 132, 0.32) !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease !important;
+}
+
+header.crancy-header .crancy-header__blink svg,
+header.crancy-header .crancy-header__blink svg path,
+header.crancy-header .crancy-header__blink svg ellipse,
+header.crancy-header .crancy-header__blink svg circle,
+header.crancy-header .crancy-header__blink i {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: none !important;
+}
+
+header.crancy-header .crancy-header__options .crancy-header__single a.crancy-header__blink:hover,
+header.crancy-header .crancy-header__options .crancy-header__settings a.crancy-header__blink:hover,
+header.crancy-header .crancy-header__blink:hover,
+header.crancy-header .crancy-header__blink:active,
+header.crancy-header .crancy-header__blink:focus {
+  background-color: #F58220 !important;
+  border-color: #F58220 !important;
+  box-shadow: 0 6px 16px rgba(245, 130, 32, 0.42) !important;
+  transform: translateY(-1px);
 }
 
 /* Crisp user profile image on top right */
@@ -186,4 +374,719 @@ header.crancy-header,
 @media (max-width: 991px) {
   body#crancy-dark-light { padding-bottom: 84px !important; }
   .bb-bottom-nav { display: flex !important; }
+}
+
+/* ==========================================================================
+   Global Backend Screen Adaptation (All Admin, Member & Merchant Screens)
+   Crisp White Canvas + Royal Blue (#2D2677) + Sky (#4CAEE3) + Magenta (#D62884) + Orange (#F58220)
+   ========================================================================== */
+
+/* Cards & Content Containers */
+.crancy-table,
+.crancy-product-card,
+.crancy-chart__inside,
+.crancy-ecard,
+.crancy-single-card,
+.crancy-wallet-card,
+.card {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(45, 38, 119, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 20px rgba(27, 22, 79, 0.04) !important;
+}
+
+.crancy-table__heading,
+.crancy-product-card__title,
+.crancy-title,
+.crancy-header-form__title {
+  color: #1B164F !important;
+  font-weight: 700 !important;
+}
+
+/* DataTables & Standard Tables */
+.crancy-table__main thead,
+.crancy-table__head,
+table.dataTable thead th,
+.table thead th {
+  background-color: #F4F6FC !important;
+  color: #1B164F !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid rgba(45, 38, 119, 0.14) !important;
+}
+
+.crancy-table__main tbody tr:hover,
+.table tbody tr:hover {
+  background-color: rgba(76, 174, 227, 0.06) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.page-item.active .page-link {
+  background-color: #2D2677 !important;
+  border-color: #2D2677 !important;
+  color: #ffffff !important;
+}
+
+.page-link {
+  color: #2D2677 !important;
+}
+
+/* Buttons & Primary Actions */
+.crancy-btn,
+.btn-primary,
+.ntfmax-wc__btn,
+.crancy-btn.crancy-full-width {
+  background-color: #2D2677 !important;
+  border-color: #2D2677 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease !important;
+}
+
+.crancy-btn:hover,
+.btn-primary:hover,
+.ntfmax-wc__btn:hover {
+  background-color: #1B164F !important;
+  border-color: #1B164F !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(45, 38, 119, 0.22) !important;
+}
+
+.crancy-btn.crancy-btn__nostyle,
+.crancy-btn.delete_danger_btn {
+  background-color: #D62884 !important;
+  border-color: #D62884 !important;
+  color: #ffffff !important;
+}
+
+.crancy-btn.delete_danger_btn:hover {
+  background-color: #B31D6C !important;
+  border-color: #B31D6C !important;
+}
+
+.btn-outline-primary {
+  color: #2D2677 !important;
+  border-color: #2D2677 !important;
+  border-radius: 10px !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #2D2677 !important;
+  color: #ffffff !important;
+}
+
+/* Forms, Inputs, Selects & Focus Rings */
+.crancy__item-input,
+.crancy__item-textarea,
+.form-control,
+.form-select,
+.nice-select {
+  border: 1px solid rgba(45, 38, 119, 0.18) !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  color: #16182B !important;
+}
+
+.crancy__item-input:focus,
+.crancy__item-textarea:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: #2D2677 !important;
+  box-shadow: 0 0 0 3px rgba(76, 174, 227, 0.22) !important;
+  outline: none !important;
+}
+
+.crancy__item-label,
+.form-label {
+  color: #1B164F !important;
+  font-weight: 600 !important;
+}
+
+/* Tabs, Pills & Badges */
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active {
+  background-color: #2D2677 !important;
+  color: #ffffff !important;
+  border-color: #2D2677 !important;
+  border-radius: 10px !important;
+}
+
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+  color: #2D2677 !important;
+  font-weight: 600;
+}
+
+.crancy-table__status--paid,
+.badge.bg-success {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  color: #047857 !important;
+}
+
+.crancy-table__status--unpaid,
+.badge.bg-warning {
+  background-color: rgba(245, 130, 32, 0.16) !important;
+  color: #C25E00 !important;
+}
+
+.crancy-table__status--delete,
+.badge.bg-danger {
+  background-color: rgba(214, 40, 132, 0.14) !important;
+  color: #B31D6C !important;
+}
+
+/* Header Toggle & Dropdowns inside Solid Blue Top Bar */
+.crancy-header__middle .crancy-sicon,
+.crancy-header .crancy-sicon svg,
+.crancy-header .crancy-sicon i {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.crancy-header .crancy-dropdown-hover,
+.crancy-header .crancy-dropdown-hover a,
+.crancy-header .crancy-dropdown-hover i {
+  color: #1B164F !important;
+}
+
+.crancy-header .crancy-dropdown-hover a:hover {
+  background-color: rgba(45, 38, 119, 0.08) !important;
+  color: #2D2677 !important;
+}
+
+/* Modals */
+.modal-content {
+  border-radius: 18px !important;
+  border: none !important;
+  box-shadow: 0 20px 50px rgba(27, 22, 79, 0.22) !important;
+}
+
+.modal-header {
+  background-color: #2D2677 !important;
+  color: #ffffff !important;
+  border-top-left-radius: 18px !important;
+  border-top-right-radius: 18px !important;
+}
+
+.modal-header .modal-title,
+.modal-header .btn-close {
+  color: #ffffff !important;
+}
+
+/* Accent Utility Badges for Beyond Borders Sections */
+.bb-accent-blue   { color: #2D2677 !important; }
+.bb-accent-sky    { color: #4CAEE3 !important; }
+.bb-accent-purple { color: #D62884 !important; }
+.bb-accent-orange { color: #F58220 !important; }
+
+/* ==========================================================================
+   Signature Beyond Borders Gradient Stat Cards (Adapted from Wallet Preview)
+   Applies across Admin, Merchant & Member Dashboard KPI / Summary Cards
+   ========================================================================== */
+.crancy-ecom-card,
+.crancy-ecom-card__v2 {
+  border-radius: 18px !important;
+  border: none !important;
+  padding: 22px 24px !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(27, 22, 79, 0.16) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.crancy-ecom-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(27, 22, 79, 0.22) !important;
+}
+
+/* Cycle the 3 signature brand gradients cleanly across dashboard KPI rows */
+.row > div:nth-child(3n+1) > .crancy-ecom-card,
+.row > div:nth-child(4n+1) > .crancy-ecom-card {
+  background: linear-gradient(135deg, #2D2677 0%, #3E54AC 55%, #4CAEE3 100%) !important;
+}
+
+.row > div:nth-child(3n+2) > .crancy-ecom-card,
+.row > div:nth-child(4n+2) > .crancy-ecom-card {
+  background: linear-gradient(135deg, #7A1C7C 0%, #D62884 55%, #F58220 100%) !important;
+}
+
+.row > div:nth-child(3n+3) > .crancy-ecom-card,
+.row > div:nth-child(4n+3) > .crancy-ecom-card {
+  background: linear-gradient(135deg, #16182B 0%, #2D2677 100%) !important;
+}
+
+.row > div:nth-child(4n+4) > .crancy-ecom-card {
+  background: linear-gradient(135deg, #1B164F 0%, #2D2677 52%, #D62884 100%) !important;
+}
+
+.crancy-ecom-card .crancy-ecom-card__title,
+.crancy-ecom-card .crancy-ecom-card__amount,
+.crancy-ecom-card h3,
+.crancy-ecom-card h4,
+.crancy-ecom-card p,
+.crancy-ecom-card span {
+  color: #ffffff !important;
+}
+
+.crancy-ecom-card .crancy-ecom-card__title {
+  font-size: 12.5px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.90;
+  font-weight: 700 !important;
+}
+
+.crancy-ecom-card .crancy-ecom-card__amount {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  margin-top: 6px !important;
+}
+
+.crancy-ecom-card .flex-main > span {
+  background: transparent !important;
+  border-radius: 14px !important;
+  width: 54px !important;
+  height: 54px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.crancy-ecom-card .flex-main > span .bg-primary-white,
+.crancy-ecom-card .flex-main > span > div {
+  background-color: #ffffff !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 16px rgba(15, 12, 45, 0.22) !important;
+}
+
+/* Contrasting Brand-Colored Icons Inside White KPI Badges (Never White-on-White) */
+.crancy-ecom-card .flex-main > span svg,
+.crancy-ecom-card .flex-main > span svg path,
+.crancy-ecom-card .flex-main > span svg rect,
+.crancy-ecom-card .flex-main > span svg circle,
+.crancy-ecom-card .flex-main > span svg line,
+.crancy-ecom-card .flex-main > span svg polyline {
+  stroke: #2D2677 !important;
+  fill: none !important;
+}
+
+.row > div:nth-child(4n+2) > .crancy-ecom-card .flex-main > span svg path,
+.row > div:nth-child(4n+2) > .crancy-ecom-card .flex-main > span svg circle,
+.row > div:nth-child(4n+2) > .crancy-ecom-card .flex-main > span svg rect {
+  stroke: #D62884 !important;
+}
+
+.row > div:nth-child(4n+3) > .crancy-ecom-card .flex-main > span svg path,
+.row > div:nth-child(4n+3) > .crancy-ecom-card .flex-main > span svg circle,
+.row > div:nth-child(4n+3) > .crancy-ecom-card .flex-main > span svg rect {
+  stroke: #F58220 !important;
+}
+
+/* ==========================================================================
+   AGGRESSIVE MOBILE-FIRST PWA DASHBOARD AUDIT (< 1200px / < 768px / < 480px)
+   Preserves Approved Desktop Layout (>= 1200px) 100% Intact
+   ========================================================================== */
+.bb-mobile-menu-trigger,
+.bb-drawer-close-btn,
+.bb-mobile-more-trigger,
+.bb-mobile-backdrop {
+  display: none !important;
+}
+
+@media (max-width: 1199px) {
+  html,
+  body#crancy-dark-light {
+    overflow-x: hidden !important;
+    padding-bottom: 84px !important;
+  }
+
+  /* 1. Compact Fixed Mobile Top App Bar (68px) — Zero Right-Edge Avatar Clipping */
+  header.crancy-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 68px !important;
+    height: 68px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 1040 !important;
+    box-shadow: 0 4px 16px rgba(27, 22, 79, 0.24) !important;
+  }
+
+  header.crancy-header .container,
+  header.crancy-header .row,
+  header.crancy-header .col-12 {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .crancy-header__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 68px !important;
+    height: 68px !important;
+    padding: 0 14px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .crancy-header__middle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: 68px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-wrap: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile Hamburger Button on Left of App Bar */
+  .bb-mobile-menu-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+  }
+  .bb-mobile-menu-trigger:active,
+  .bb-mobile-menu-trigger:hover {
+    background: #F58220 !important;
+    border-color: #F58220 !important;
+  }
+
+  /* Screen Title Truncation so App Bar Never Pushes Right Controls Off-Screen */
+  .crancy-header__heading {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    padding-right: 4px !important;
+  }
+  .crancy-header__title {
+    font-size: 15.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin: 0 !important;
+  }
+  .crancy-header__text {
+    display: none !important;
+  }
+
+  /* Right Side of App Bar: Pinned Right 0 — Perfect Circle Avatar (Left) + 3-Dots Menu (Right) */
+  .crancy-header__right,
+  .crancy-header__group,
+  .crancy-header__group-two {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    right: 0 !important;
+  }
+
+  .bb-mobile-more-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 11px !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    background: #D62884 !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    cursor: pointer;
+    order: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.bb-mobile-more-open .bb-mobile-more-trigger {
+    background: #F58220 !important;
+    border-color: #F58220 !important;
+  }
+
+  /* Hide Secondary App-Bar Icons into a Clean Floating Overflow Menu on Mobile */
+  .crancy-header__options {
+    display: none !important;
+    position: fixed !important;
+    top: 74px !important;
+    right: 12px !important;
+    background: #1B164F !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 16px !important;
+    padding: 12px !important;
+    gap: 10px !important;
+    box-shadow: 0 16px 36px rgba(15, 12, 45, 0.42) !important;
+    z-index: 1055 !important;
+  }
+  body.bb-mobile-more-open .crancy-header__options {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+
+  .crancy-header__right > .crancy-header__single,
+  .crancy-header__single:has(.crancy-header__author-img) {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .crancy-header__author-img {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+  }
+
+  .crancy-header__author-img img {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* 2. Hidden Slide-Over Settings Sidebar Drawer on Mobile */
+  .crancy-smenu,
+  .crancy-smenu.crancy-close {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 282px !important;
+    max-width: 84vw !important;
+    height: 100dvh !important;
+    z-index: 1060 !important;
+    transform: translateX(-105%) !important;
+    visibility: hidden !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease !important;
+    overflow: hidden !important;
+    box-shadow: 12px 0 36px rgba(15, 12, 45, 0.45) !important;
+  }
+
+  body.bb-mobile-drawer-open .crancy-smenu,
+  body.bb-mobile-drawer-open .crancy-smenu.crancy-close {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+
+  .crancy-smenu .admin-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  .crancy-smenu .logo {
+    flex: 0 0 82px !important;
+    height: 82px !important;
+    min-height: 82px !important;
+    padding: 8px 14px !important;
+    justify-content: space-between !important;
+  }
+
+  .crancy-smenu .crancy-logo,
+  .crancy-smenu .crancy-logo img {
+    width: 156px !important;
+    max-width: 156px !important;
+    height: auto !important;
+  }
+
+  .bb-drawer-close-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .crancy-smenu .admin-menu__one {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 12px 12px 96px !important;
+    margin-top: 0 !important;
+  }
+
+  /* Frosted Backdrop when Drawer is Open */
+  .bb-mobile-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 12, 45, 0.56) !important;
+    backdrop-filter: blur(3px) !important;
+    z-index: 1050 !important;
+  }
+  body.bb-mobile-drawer-open .bb-mobile-backdrop {
+    display: block !important;
+  }
+
+  /* 3. Full-Width Main Screen Canvas (Zero Sidebar Offset) */
+  .crancy-adashboard,
+  .crancy-adashboard.crancy-close {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 80px 14px 28px !important;
+    overflow-x: hidden !important;
+  }
+
+  .crancy-adashboard .container,
+  .crancy-adashboard .container__bscreen,
+  .crancy-body,
+  .crancy-dsinner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Persistent Bottom Nav Visible on All Tablets & Phones (< 1200px) */
+  .bb-bottom-nav {
+    display: flex !important;
+    z-index: 1045 !important;
+  }
+}
+
+/* 4. Phone-Specific Ergonomics (< 768px): Cards, Tables, Forms, Modals & Touch Targets */
+@media (max-width: 767px) {
+  .bb-wallet-card,
+  .crancy-ecom-card,
+  .crancy-ecom-card__v2 {
+    padding: 16px 18px !important;
+    border-radius: 16px !important;
+  }
+  .bb-wallet-amount,
+  .crancy-ecom-card .crancy-ecom-card__amount {
+    font-size: 22px !important;
+  }
+
+  /* Smooth Horizontal Touch-Scroll for ALL Tables & DataTables */
+  .crancy-table,
+  .table-responsive,
+  .dataTables_wrapper {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .crancy-table__main,
+  table.dataTable {
+    min-width: 620px !important;
+  }
+  .crancy-table__main th,
+  .crancy-table__main td,
+  .table th,
+  .table td {
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .dataTables_wrapper .row {
+    row-gap: 10px !important;
+  }
+  .dataTables_filter input {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-top: 6px !important;
+  }
+
+  /* Prevent iOS Safari Auto-Zoom on Inputs & Enforce >= 44px Touch Targets */
+  .crancy__item-input,
+  .crancy__item-textarea,
+  .form-control,
+  .form-select {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+  .crancy-btn,
+  .btn-primary,
+  .btn-outline-primary {
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+  }
+
+  /* Swipeable Tabs & Responsive Modals */
+  .nav-tabs,
+  .nav-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  .nav-tabs .nav-link,
+  .nav-pills .nav-link {
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+  .modal-dialog {
+    margin: 12px !important;
+  }
 }

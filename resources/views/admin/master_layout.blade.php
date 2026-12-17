@@ -43,7 +43,7 @@
                 <!-- Logo -->
                 <div class="logo crancy-sidebar-padding pd-right-0">
                     <a class="crancy-logo" href="{{ route('admin.dashboard') }}">
-                        <img src="{{ asset('uploads/brand/logo-agency-white.png') }}" alt="Beyond Borders">
+                        <img src="{{ asset('uploads/brand/logo-agency-white.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-white.png')) }}" alt="Beyond Borders">
                     </a>
                     <div id="crancy__sicon" class="crancy__sicon close-icon">
                         <span>
@@ -316,6 +316,7 @@
 
     @stack('js_section')
 
+    @include('beyondborders.partials.mobile_bottom_nav')
 </body>
 
 </html>

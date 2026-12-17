@@ -4,8 +4,8 @@
             <button><i class="fa-sharp fa-regular fa-xmark"></i></button>
         </div>
         <div class="offCanvas__logo mb-30">
-            <a href="{{ route('home') }}"><img src="{{ asset($general_setting?->secondary_logo) }}"
-                    alt="Logo"></a>
+            <a href="{{ route('home') }}"><img src="{{ asset('uploads/brand/logo-agency-color.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-color.png')) }}"
+                    alt="Beyond Borders Travel Agency" style="width: 215px; max-width: 100%; height: auto; object-fit: contain;"></a>
         </div>
         <div class="offCanvas__side-info mb-30">
             <div class="contact-list mb-30">

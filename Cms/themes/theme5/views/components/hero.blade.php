@@ -9,14 +9,29 @@
 @endphp
 
 <!-- tg-hero-area-start -->
-<div class="tg-hero-area tg-hero-3-spacing include-bg"
+<div class="tg-hero-area tg-hero-3-spacing include-bg bb-hero-section"
     data-background="{{ asset(getSingleImage($theme5_hero, 'background_image')) }}">
-    <div class="container">
+    <div class="bb-hero-overlay"></div>
+    <div class="container position-relative" style="z-index: 2;">
         <div class="row">
             <div class="col-lg-12">
-                <div class="tg-hero-3-content text-center mb-50">
-                    <h4 class="tg-hero-3-subtitle">{{ getTranslatedValue($theme5_hero, 'sub_title') }}</h4>
-                    <h2 class="tg-hero-3-title">{{ getTranslatedValue($theme5_hero, 'title') }}</h2>
+                <div class="tg-hero-3-content text-center mb-40">
+                    <span class="bb-hero-badge">BEYOND BORDERS TRAVEL AGENCY</span>
+                    <h2 class="tg-hero-3-title bb-hero-title">TRAVEL BEYOND BORDERS.<br>PAY WITH CONFIDENCE.</h2>
+                    <p class="bb-hero-lead">
+                        One connected platform for travel, payments and rewards. Discover Destinations, Book Trusted Services, Manage Travel Funds, Earn Rewards &amp; Refer Friends.
+                    </p>
+                    <div class="bb-hero-actions d-flex flex-wrap justify-content-center gap-3 mt-4">
+                        <a href="{{ route('beyondborders.join') }}" class="bb-pill-btn bb-pill-orange">
+                            <i class="fa-solid fa-qrcode me-2"></i> Join / Login with QR Code
+                        </a>
+                        <a href="{{ route('front.tourbooking.services') }}" class="bb-pill-btn bb-pill-sky">
+                            <i class="fa-solid fa-compass me-2"></i> Explore Destinations
+                        </a>
+                        <a href="{{ route('beyondborders.corporate') }}" class="bb-pill-btn bb-pill-outline">
+                            <i class="fa-solid fa-building me-2"></i> Corporate Travel Portal
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="col-12">

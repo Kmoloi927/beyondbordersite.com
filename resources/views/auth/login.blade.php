@@ -14,6 +14,9 @@
                 <div class="col-xl-6 col-lg-8 col-md-10">
                     <div class="tg-login-wrapper">
                         <div class="tg-login-top text-center mb-30">
+                            <div class="mb-3">
+                                <img src="{{ asset('uploads/brand/logo-agency-color.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-color.png')) }}" alt="Beyond Borders Travel Agency" style="width: 215px; max-width: 100%; height: auto; object-fit: contain;">
+                            </div>
                             <h2>{{ __('translate.Sign in to your account') }}</h2>
                             <p>Unified Beyond Borders Portal — Member, Merchant &amp; Admin sign-in routes directly to your dashboard.</p>
                         </div>
@@ -54,28 +57,41 @@
                                             <button type="submit"
                                                 class="tg-btn w-100">{{ __('translate.Sign In') }}</button>
 
+                                            @if ($general_setting->is_gmail == 1 || $general_setting->is_facebook == 1)
+                                                <div class="d-flex gap-3 justify-content-center align-items-center mt-4 mb-4">
+                                                    <div class="edc-line-sperator"></div>
+                                                    <p class="td_fs_20 mb-0 td_medium ">{{ __('translate.or sign up with') }}
+                                                    </p>
+                                                    <div class="edc-line-sperator"></div>
+                                                </div>
 
-                                            <div class="d-flex gap-3 justify-content-center align-items-center mt-4 mb-4">
-                                                <div class="edc-line-sperator"></div>
-                                                <p class="td_fs_20 mb-0 td_medium ">{{ __('translate.or sign up with') }}
-                                                </p>
-                                                <div class="edc-line-sperator"></div>
-                                            </div>
+                                                <div
+                                                    class="td_form_social td_fs_20 td_medium d-flex justify-content-center gap-4">
 
-                                            <div
-                                                class="td_form_social td_fs_20 td_medium d-flex justify-content-center gap-4">
+                                                    @if ($general_setting->is_gmail == 1)
+                                                        <a href="{{ route('user.login-google') }}" class="td_center">
+                                                            <i class="fa-brands fa-google"></i>
+                                                        </a>
+                                                    @endif
 
-                                                @if ($general_setting->is_gmail == 1)
-                                                    <a href="{{ route('user.login-google') }}" class="td_center">
-                                                        <i class="fa-brands fa-google"></i>
+                                                    @if ($general_setting->is_facebook == 1)
+                                                        <a href="{{ route('user.login-facebook') }}" class="td_center">
+                                                            <i class="fa-brands fa-facebook-f"></i>
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            @endif
+
+                                            <div class="text-center mt-4 pt-3" style="border-top: 1px solid rgba(45, 38, 119, 0.10);">
+                                                <p class="mb-2" style="font-size: 13.5px; color: #5A6075;">New to Beyond Borders Travel Agency?</p>
+                                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                                    <a href="{{ route('beyondborders.join') }}" class="bb-pill-btn bb-pill-orange" style="padding: 10px 20px; font-size: 13px;">
+                                                        <i class="fa-solid fa-qrcode me-2"></i> Join with QR Code
                                                     </a>
-                                                @endif
-
-                                                @if ($general_setting->is_facebook == 1)
-                                                    <a href="{{ route('user.login-facebook') }}" class="td_center">
-                                                        <i class="fa-brands fa-facebook-f"></i>
+                                                    <a href="{{ route('user.register') }}" class="bb-pill-btn bb-pill-blue" style="padding: 10px 20px; font-size: 13px;">
+                                                        <i class="fa-solid fa-user-plus me-2"></i> Create Account
                                                     </a>
-                                                @endif
+                                                </div>
                                             </div>
 
                                             <div class="text-center mt-4"><a href="{{ route('user.forget-password') }}"

@@ -53,3 +53,18 @@ This repository (`/Users/geraldmashonga/devops/Websites/beyond-borders-pwa`) is 
 3. **Production (GCP `africa-south1`)**:
    - Requires **manual deployment approval**, versioned Artifact Registry image tag (instant rollback capability), separate `olp_live_` credentials in Secret Manager, and completed **Section 18 regulatory & safeguarding sign-offs** before flipping `OLYMPUS_PAY_ENABLED=true`.
    - Olympus Pay has **zero IAM, repository, Artifact Registry, Cloud Build, or Cloud SQL access**.
+
+## 7. Strict Mobile-First PWA Design & UX Policy (Mandatory)
+Mobile users (`360px–430px` primary viewport) are the **primary target audience** of the Beyond Borders Travel Agency PWA. Every new screen, component, form, table, and layout modification MUST strictly enforce:
+- **Zero Horizontal Overflow**: No element (headers, avatars, cards, forms, or modals) may clip or overflow `100vw` on any mobile viewport (`360px–1199px`).
+- **Mobile Dashboard Architecture (`< 1200px`)**:
+  - The `#1B164F` settings sidebar MUST remain hidden off-canvas by default and slide over a frosted backdrop only when triggered via the App Bar Hamburger (`≡`) or Bottom Nav **Menu** tab.
+  - The `#2D2677` top App Bar stays compact (`68px`), displaying only the Hamburger trigger, truncated screen title, Overflow More (`⋮`) menu for secondary actions, and a fully visible, unclipped Profile Avatar.
+  - A persistent thumb-zone **Bottom Navigation Bar** (`.bb-bottom-nav`) provides 1-tap access to primary actions across Member, Merchant, and Admin portals.
+  - Desktop (`>= 1200px`) retains the approved fixed `264px` sidebar beneath the `#2D2677` top bar with the fixed 215px logo over scrollable tabs.
+- **Touch Ergonomics & Accessibility**:
+  - All interactive buttons, nav links, and toggles MUST maintain a minimum `44×44px` touch target.
+  - All mobile form inputs/selects MUST use `font-size: 16px` to prevent iOS Safari auto-zoom on focus.
+  - DataTables and financial ledgers MUST scroll smoothly horizontally (`-webkit-overflow-scrolling: touch`) inside their container without breaking viewport width.
+- **PWA Offline & Cache Safety**:
+  - The Service Worker (`public/sw.js`) caches static shell/brand assets only and MUST NEVER cache `/user/*`, `/agency/*`, `/admin/*`, `/api/*`, authentication, or wallet balance responses.
