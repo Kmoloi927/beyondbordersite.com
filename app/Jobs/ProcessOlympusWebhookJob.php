@@ -225,6 +225,32 @@ class ProcessOlympusWebhookJob implements ShouldQueue
             ]
         );
 
+        // Update matching Beyond Borders Mobile Money disbursement ledger & notify member
+        if (\Illuminate\Support\Facades\Schema::hasTable('bb_mobile_money_transfers')) {
+            $mmTransfer = DB::table('bb_mobile_money_transfers')->where('olympus_payout_id', $payoutId)->first();
+            if ($mmTransfer) {
+                $mappedStatus = $status === 'completed' ? 'completed' : ($status === 'failed' ? 'failed' : 'processing');
+                DB::table('bb_mobile_money_transfers')->where('id', $mmTransfer->id)->update([
+                    'status' => $mappedStatus,
+                    'failure_reason' => $data['failure_reason'] ?? null,
+                    'completed_at' => $mappedStatus === 'completed' ? now() : null,
+                    'updated_at' => now(),
+                ]);
+
+                if ($mappedStatus === 'completed') {
+                    $member = User::find($mmTransfer->user_id);
+                    if ($member) {
+                        $complianceMail->sendMerchantPayoutSettled($member, [
+                            'event_id' => $this->eventKey,
+                            'payout_ref' => $mmTransfer->reference,
+                            'currency' => $currency,
+                            'amount_major' => $amountMinor / 100,
+                        ]);
+                    }
+                }
+            }
+        }
+
         if ($status === 'failed') {
             $complianceMail->sendComplianceAlert(
                 $this->eventKey . ':payout_failed',

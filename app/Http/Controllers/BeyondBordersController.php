@@ -59,10 +59,147 @@ class BeyondBordersController extends Controller
     public function travelCardWallet()
     {
         $user = Auth::guard('web')->user();
+        $wallet = Schema::hasTable('olympus_mirror_wallets')
+            ? DB::table('olympus_mirror_wallets')->where('user_id', $user->id)->first()
+            : null;
+        $mobileProfile = Schema::hasTable('bb_mobile_money_profiles')
+            ? DB::table('bb_mobile_money_profiles')->where('user_id', $user->id)->first()
+            : null;
+        $transfers = Schema::hasTable('bb_mobile_money_transfers')
+            ? DB::table('bb_mobile_money_transfers')->where('user_id', $user->id)->orderByDesc('id')->limit(20)->get()
+            : collect();
+
         return view('beyondborders.user.travel_card_wallet', [
             'user' => $user,
+            'wallet' => $wallet,
+            'mobileProfile' => $mobileProfile,
+            'transfers' => $transfers,
             'olympusEnabled' => (bool) config('olympus_pay.enabled', false),
         ]);
+    }
+
+    public function saveMobileMoneyProfile(Request $request)
+    {
+        $user = Auth::guard('web')->user();
+
+        $validated = $request->validate([
+            'provider' => ['required', 'in:orange_money,btc_smega,mascom_myzaka'],
+            'msisdn' => ['required', 'string', 'max:20', 'regex:/^(\+267|267|0)?7[1-9]\d{6}$/'],
+            'account_holder_name' => ['required', 'string', 'min:2', 'max:120'],
+        ], [
+            'msisdn.regex' => 'Please enter a valid Botswana mobile number (e.g. +26774412898 or 74412898).',
+        ]);
+
+        // Normalize Botswana MSISDN to E.164 (+2677XXXXXXX)
+        $digits = preg_replace('/\D+/', '', $validated['msisdn']);
+        if (str_starts_with($digits, '267')) {
+            $normalized = '+' . $digits;
+        } elseif (str_starts_with($digits, '0')) {
+            $normalized = '+267' . substr($digits, 1);
+        } else {
+            $normalized = '+267' . $digits;
+        }
+
+        DB::table('bb_mobile_money_profiles')->updateOrInsert(
+            ['user_id' => $user->id],
+            [
+                'provider' => $validated['provider'],
+                'msisdn' => $normalized,
+                'account_holder_name' => trim($validated['account_holder_name']),
+                'updated_at' => now(),
+                'created_at' => now(),
+            ]
+        );
+
+        \App\Services\AuditLogger::log('mobile_money.profile_updated', 'user', $user->id, [
+            'provider' => $validated['provider'],
+            'msisdn_masked' => substr($normalized, 0, 6) . '****' . substr($normalized, -2),
+        ]);
+
+        return redirect()->route('user.wallets.travel-card')->with([
+            'message' => 'Mobile Money profile saved successfully (' . $normalized . ').',
+            'alert-type' => 'success',
+        ]);
+    }
+
+    public function initiateMobileMoneyTransfer(Request $request)
+    {
+        $user = Auth::guard('web')->user();
+
+        $validated = $request->validate([
+            'provider' => ['required', 'in:orange_money,btc_smega,mascom_myzaka'],
+            'msisdn' => ['required', 'string', 'max:20', 'regex:/^(\+267|267|0)?7[1-9]\d{6}$/'],
+            'amount' => ['required', 'numeric', 'min:10', 'max:50000'],
+        ]);
+
+        if (!config('olympus_pay.enabled', false)) {
+            return redirect()->route('user.wallets.travel-card')->with([
+                'message' => 'Mobile money disbursements will activate once live wallet settlement is enabled.',
+                'alert-type' => 'info',
+            ]);
+        }
+
+        $digits = preg_replace('/\D+/', '', $validated['msisdn']);
+        $normalized = str_starts_with($digits, '267') ? ('+' . $digits) : ('+267' . ltrim($digits, '0'));
+        $amountMajor = round((float) $validated['amount'], 2);
+        $amountMinor = (int) round($amountMajor * 100);
+        $idempotencyKey = (string) \Illuminate\Support\Str::uuid();
+        $reference = 'BB-MM-' . now()->format('Ymd') . '-' . strtoupper(substr(md5($idempotencyKey), 0, 6));
+
+        $transferId = DB::table('bb_mobile_money_transfers')->insertGetId([
+            'user_id' => $user->id,
+            'reference' => $reference,
+            'idempotency_key' => $idempotencyKey,
+            'provider' => $validated['provider'],
+            'msisdn' => $normalized,
+            'amount_minor' => $amountMinor,
+            'currency' => 'BWP',
+            'status' => 'pending',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        try {
+            // Olympus Pay API v1 POST /payouts expects MAJOR-unit decimal amounts
+            $gateway = app(\App\Services\FinancialGateway\OlympusPayGateway::class);
+            $resp = $gateway->createPayout([
+                'amount' => $amountMajor,
+                'currency' => 'BWP',
+                'channel' => 'mobile_money',
+                'provider' => $validated['provider'],
+                'recipient' => $normalized,
+                'reference' => $reference,
+            ], $idempotencyKey);
+
+            DB::table('bb_mobile_money_transfers')->where('id', $transferId)->update([
+                'olympus_payout_id' => $resp['id'] ?? null,
+                'status' => 'processing',
+                'updated_at' => now(),
+            ]);
+
+            \App\Services\AuditLogger::log('mobile_money.transfer_initiated', 'user', $user->id, [
+                'reference' => $reference,
+                'provider' => $validated['provider'],
+                'amount_minor' => $amountMinor,
+                'payout_id' => $resp['id'] ?? null,
+            ]);
+
+            return redirect()->route('user.wallets.travel-card')->with([
+                'message' => "Mobile money transfer {$reference} submitted and awaiting settlement confirmation.",
+                'alert-type' => 'success',
+            ]);
+        } catch (\Throwable $e) {
+            DB::table('bb_mobile_money_transfers')->where('id', $transferId)->update([
+                'status' => 'failed',
+                'failure_reason' => substr($e->getMessage(), 0, 200),
+                'updated_at' => now(),
+            ]);
+
+            return redirect()->route('user.wallets.travel-card')->with([
+                'message' => "Transfer {$reference} could not be processed right now. Please try again later.",
+                'alert-type' => 'error',
+            ]);
+        }
     }
 
     public function memberInvoices()

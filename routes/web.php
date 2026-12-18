@@ -126,6 +126,9 @@ Route::group(['middleware' => ['HtmlSpecialchars', 'MaintenanceMode']], function
             Route::get('/wallets/deposit', [BeyondBordersController::class, 'depositWallet'])->name('wallets.deposit');
             Route::get('/wallets/rewards', [BeyondBordersController::class, 'rewardsWallet'])->name('wallets.rewards');
             Route::get('/wallets/travel-card', [BeyondBordersController::class, 'travelCardWallet'])->name('wallets.travel-card');
+            Route::get('/mobile-money', [BeyondBordersController::class, 'travelCardWallet'])->name('mobile-money');
+            Route::post('/wallets/travel-card/profile', [BeyondBordersController::class, 'saveMobileMoneyProfile'])->name('wallets.travel-card.profile');
+            Route::post('/wallets/travel-card/transfer', [BeyondBordersController::class, 'initiateMobileMoneyTransfer'])->middleware('throttle:10,1')->name('wallets.travel-card.transfer');
             Route::get('/invoices', [BeyondBordersController::class, 'memberInvoices'])->name('invoices');
             Route::get('/refer-earn', [BeyondBordersController::class, 'referAndEarn'])->name('refer-earn');
             Route::get('/ekyc', [BeyondBordersController::class, 'memberEkyc'])->name('ekyc');
