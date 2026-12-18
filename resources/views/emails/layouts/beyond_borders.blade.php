@@ -53,10 +53,13 @@
                     <tr>
                         <td style="background-color:#1B164F;padding:24px 28px;color:#CBD5E1;font-size:12px;line-height:1.6;text-align:center;">
                             <div style="color:#FFFFFF;font-weight:700;font-size:13px;margin-bottom:4px;">
-                                {{ config('beyond_borders_mail.company.name') }} &middot; Reg: {{ config('beyond_borders_mail.company.registration') }}
+                                {{ config('beyond_borders_mail.company.name') }}
+                            </div>
+                            <div style="margin-bottom:2px;color:#CBD5E1;">
+                                {{ config('beyond_borders_mail.company.address') }}
                             </div>
                             <div style="margin-bottom:10px;color:#CBD5E1;">
-                                {{ config('beyond_borders_mail.company.address') }} &middot; Tel: {{ config('beyond_borders_mail.company.phone') }}
+                                Tel: {{ config('beyond_borders_mail.company.phone') }}
                             </div>
                             <div style="margin-bottom:10px;">
                                 <a href="{{ rtrim(config('app.url'), '/') }}/legal/terms-and-conditions" style="color:#4CAEE3;text-decoration:none;margin:0 6px;">Terms &amp; Conditions</a> &middot;

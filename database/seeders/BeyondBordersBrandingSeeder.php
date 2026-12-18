@@ -100,14 +100,87 @@ class BeyondBordersBrandingSeeder extends Seeder
         if (Schema::hasTable('footer_translations')) {
             $ftCols = Schema::getColumnListing('footer_translations');
             $ftData = array_intersect_key([
-                'about_us' => 'Travel Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards. Reg: BW000660606.',
+                'about_us' => 'Travel with Beyond Borders Travel Agency. Pay with Confidence. One connected platform for travel, escrow-backed digital wallets, and rewards.',
                 'address' => 'Itowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone, Botswana',
-                'copyright' => '© ' . date('Y') . ' Beyond Borders Travel Agency PTY LTD (BW000660606). All Rights Reserved.',
+                'copyright' => '© 2026 Beyond Borders Travel Agency PTY LTD. All Rights Reserved. Designed by Mymall AI',
                 'updated_at' => now(),
             ], array_flip($ftCols));
 
             if (!empty($ftData)) {
                 DB::table('footer_translations')->update($ftData);
+            }
+        }
+
+        // 5. Configure regional & cross-border currencies (BWP default + ZAR, USD, AED, EUR)
+        if (Schema::hasTable('currencies')) {
+            DB::table('currencies')->whereIn('currency_code', ['INR', 'NGN', 'BDT'])->delete();
+
+            $currencies = [
+                [
+                    'currency_name' => 'Botswana Pula',
+                    'country_code' => 'BW',
+                    'currency_code' => 'BWP',
+                    'currency_icon' => 'P',
+                    'is_default' => 'yes',
+                    'currency_rate' => '1.00',
+                    'currency_position' => 'before_price_with_space',
+                    'status' => 'active',
+                ],
+                [
+                    'currency_name' => 'South African Rand',
+                    'country_code' => 'ZA',
+                    'currency_code' => 'ZAR',
+                    'currency_icon' => 'R',
+                    'is_default' => 'no',
+                    'currency_rate' => '1.34',
+                    'currency_position' => 'before_price_with_space',
+                    'status' => 'active',
+                ],
+                [
+                    'currency_name' => 'US Dollar',
+                    'country_code' => 'US',
+                    'currency_code' => 'USD',
+                    'currency_icon' => '$',
+                    'is_default' => 'no',
+                    'currency_rate' => '0.073',
+                    'currency_position' => 'before_price',
+                    'status' => 'active',
+                ],
+                [
+                    'currency_name' => 'UAE Dirham',
+                    'country_code' => 'AE',
+                    'currency_code' => 'AED',
+                    'currency_icon' => 'AED',
+                    'is_default' => 'no',
+                    'currency_rate' => '0.27',
+                    'currency_position' => 'before_price_with_space',
+                    'status' => 'active',
+                ],
+                [
+                    'currency_name' => 'Euro',
+                    'country_code' => 'EU',
+                    'currency_code' => 'EUR',
+                    'currency_icon' => '€',
+                    'is_default' => 'no',
+                    'currency_rate' => '0.068',
+                    'currency_position' => 'before_price',
+                    'status' => 'active',
+                ],
+            ];
+
+            $currCols = Schema::getColumnListing('currencies');
+            DB::table('currencies')->update(['is_default' => 'no']);
+
+            foreach ($currencies as $curr) {
+                $payload = array_intersect_key(array_merge($curr, [
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]), array_flip($currCols));
+
+                DB::table('currencies')->updateOrInsert(
+                    ['currency_code' => $curr['currency_code']],
+                    $payload
+                );
             }
         }
     }
