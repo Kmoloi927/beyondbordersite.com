@@ -39,7 +39,7 @@
                         ],
                         [
                             'q' => 'What is the difference between the Deposit Wallet, Rewards Wallet, and Travel Card Wallet?',
-                            'a' => 'Your Deposit Wallet holds primary travel funds used to pay for escrow-protected bookings. Your Rewards Wallet records loyalty points earned on qualifying accommodation and travel bookings (redeemable toward eligible travel expenses; not cash). Your Travel Card Wallet supports travel-card allocations and eligible third-party mobile money transfers (such as Orange Money, Smega, and MyZaka) subject to eKYC verification and partner limits.',
+                            'a' => 'Your Deposit Wallet holds primary travel funds used to pay for escrow-protected bookings. Your Rewards Wallet records loyalty points earned on qualifying accommodation and travel bookings (redeemable toward eligible travel expenses; not cash). Your Travel Card & Mobile Money Wallet powers real-time BWP balances, QR code payments & check-ins, automated merchant/platform payment splits, and full timestamped transaction ledgers subject to eKYC verification tiers.',
                         ],
                         [
                             'q' => 'How does QR Check-In protect both travelers and travel partners?',

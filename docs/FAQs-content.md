@@ -31,7 +31,7 @@ Beyond Borders Travel Agency operates the travel commerce PWA and booking platfo
 ### 4. What is the difference between the Deposit Wallet, Rewards Wallet, and Travel Card Wallet?
 - **Deposit Wallet:** Holds primary travel funds used to pay for escrow-protected bookings.
 - **Rewards Wallet:** Records loyalty points earned on qualifying accommodation and travel bookings (redeemable toward eligible travel expenses; not cash).
-- **Travel Card Wallet:** Supports travel-card allocations and eligible third-party mobile money transfers (such as Orange Money, Smega, and MyZaka) subject to eKYC verification and partner limits.
+- **Travel Card & Mobile Money Wallet:** Powers real-time BWP balances, QR code payments & check-ins, automated merchant/platform payment splits, and full timestamped transaction ledgers subject to eKYC verification tiers.
 
 ---
 

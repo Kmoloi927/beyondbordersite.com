@@ -72,9 +72,9 @@
                             <span>TRAVEL CARD WALLET</span>
                             <i class="fa-solid fa-credit-card"></i>
                         </div>
-                        <h3 class="text-white fw-bold mb-2">Mobile Money Ready</h3>
+                        <h3 class="text-white fw-bold mb-2">QR Pay &amp; Split-Ready Wallet</h3>
                         <p class="mb-4" style="color: rgba(255,255,255,0.88); font-size: 14px; line-height: 1.6;">
-                            Manage travel-card allocations and eligible third-party mobile money disbursements (Orange Money, Smega, MyZaka) subject to eKYC verification tiers.
+                            Use your mobile-money travel wallet for real-time BWP balances, QR code payments &amp; check-ins, automated merchant/platform splits, and full transaction ledgers.
                         </p>
                     </div>
                     <a href="{{ route('user.wallets.travel-card') }}" class="btn btn-light fw-bold rounded-pill" style="color:#1B164F;">Open Travel Card Wallet</a>

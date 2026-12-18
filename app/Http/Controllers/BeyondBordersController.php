@@ -127,8 +127,8 @@ class BeyondBordersController extends Controller
         $user = Auth::guard('web')->user();
 
         $validated = $request->validate([
-            'provider' => ['required', 'in:orange_money,btc_smega,mascom_myzaka'],
-            'msisdn' => ['required', 'string', 'max:20', 'regex:/^(\+267|267|0)?7[1-9]\d{6}$/'],
+            'provider' => ['required', 'in:wallet_transfer,orange_money,btc_smega,mascom_myzaka'],
+            'msisdn' => ['required', 'string', 'min:4', 'max:64'],
             'amount' => ['required', 'numeric', 'min:10', 'max:50000'],
         ]);
 

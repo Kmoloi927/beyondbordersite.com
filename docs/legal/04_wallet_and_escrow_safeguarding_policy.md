@@ -17,7 +17,7 @@ Beyond Borders operates a travel commerce platform integrated with a regulated i
 | :--- | :--- | :--- |
 | **Deposit Wallet** | Primary funding wallet for travel bookings, hotels, flights, cars, safaris, and escrow-protected payments. | Authoritative balance maintained by regulated financial settlement partner; synced via verified settlement events. |
 | **Rewards Wallet** | Records loyalty points and travel credits earned on qualifying accommodation and travel bookings. | Promotional/loyalty credit subject to Rewards Program terms; not cash and not automatically withdrawable. |
-| **Travel Card Wallet** | Facilitates travel-card allocations and eligible third-party mobile money disbursements (where enabled). | Subject to eKYC tier verification and partner rail limits. |
+| **Travel Card & Mobile Money Wallet** | Powers digital mobile-money travel payments, real-time BWP balances, QR code check-ins, automated booking splits, and verified settlement ledgers. | Subject to eKYC tier verification and regulated settlement partner limits. |
 | **Corporate Wallet** | Centralized company vault funding approved employee and executive travel under departmental budgets. | Governed by corporate eKYC, approval workflows, and consolidated monthly VAT invoicing. |
 
 ## 3. Deposits, Funding Hold Windows & Balance Display
