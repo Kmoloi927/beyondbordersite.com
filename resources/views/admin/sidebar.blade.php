@@ -23,6 +23,14 @@
                         <span class="menu-bar__name">{{ __('translate.Dashboard') }}</span></span></a>
             </li>
 
+            <li class="{{ Route::is('admin.home-card-media') ? 'active' : '' }}">
+                <a class="collapsed" href="{{ route('admin.home-card-media') }}"><span class="menu-bar__text">
+                        <span class="crancy-menu-icon crancy-svg-icon__v1">
+                            <i class="fas fa-images" style="font-size:17px;"></i>
+                        </span>
+                        <span class="menu-bar__name">Home Card Images</span></span></a>
+            </li>
+
             @include('tourbooking::admin.sidebar')
 
             <li

@@ -181,6 +181,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin'], function () {
 
         Route::get('/', [DashboardController::class, 'dashboard']);
         Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+        Route::get('home-card-media', [\App\Http\Controllers\Admin\HomeMediaController::class, 'index'])->name('home-card-media');
+        Route::post('home-card-media', [\App\Http\Controllers\Admin\HomeMediaController::class, 'update'])->name('home-card-media.update');
 
         Route::controller(ProfileController::class)->group(function () {
             Route::get('edit-profile', 'edit_profile')->name('edit-profile');

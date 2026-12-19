@@ -136,7 +136,7 @@
                     <a href="{{ route('legal.show', 'cookie-policy') }}" style="color:rgba(255,255,255,0.82);text-decoration:none;">Cookies</a>
                 </div>
                 <span>
-                    &copy; 2026 Beyond Borders Travel Agency PTY LTD. All Rights Reserved. Designed by Mymall AI
+                    &copy; 2026 Beyond Borders Travel Agency PTY LTD. All Rights Reserved. Designed by <a href="https://mymallai.com/" target="_blank" rel="noopener noreferrer" style="color:#4CAEE3;font-weight:700;text-decoration:none;">Mymall AI</a>
                 </span>
             </div>
         </div>

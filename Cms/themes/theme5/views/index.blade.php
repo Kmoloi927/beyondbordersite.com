@@ -26,22 +26,29 @@
             <div class="row g-4">
                 @php
                     $bbDestinations = [
-                        ['name' => 'Dubai', 'tag' => 'Luxury & Investment', 'accent' => 'blue', 'icon' => 'fa-city', 'desc' => 'World-class hospitality, trade exhibitions, luxury stays and business networking hubs.'],
-                        ['name' => 'Zanzibar', 'tag' => 'Island Escape', 'accent' => 'sky', 'icon' => 'fa-umbrella-beach', 'desc' => 'Turquoise coastlines, curated beach resorts, cultural spice tours and leisure getaways.'],
-                        ['name' => 'South Africa', 'tag' => 'Medical, Education & Leisure', 'accent' => 'purple', 'icon' => 'fa-earth-africa', 'desc' => 'Premier hospitals, top universities, corporate conferences, Cape Town & Johannesburg stays.'],
-                        ['name' => 'Botswana Lodges', 'tag' => 'Safari & Heritage', 'accent' => 'orange', 'icon' => 'fa-binoculars', 'desc' => 'Okavango Delta, Chobe, Maun and Gaborone lodges with verified local safari operators.'],
+                        ['slug' => 'dubai', 'media_key' => 'bb_home_dest_dubai', 'name' => 'Dubai', 'tag' => 'Luxury & Investment', 'accent' => 'blue', 'icon' => 'fa-city', 'desc' => 'World-class hospitality, trade exhibitions, luxury stays and business networking hubs.'],
+                        ['slug' => 'zanzibar', 'media_key' => 'bb_home_dest_zanzibar', 'name' => 'Zanzibar', 'tag' => 'Island Escape', 'accent' => 'sky', 'icon' => 'fa-umbrella-beach', 'desc' => 'Turquoise coastlines, curated beach resorts, cultural spice tours and leisure getaways.'],
+                        ['slug' => 'south-africa', 'media_key' => 'bb_home_dest_south_africa', 'name' => 'South Africa', 'tag' => 'Medical, Education & Leisure', 'accent' => 'purple', 'icon' => 'fa-earth-africa', 'desc' => 'Premier hospitals, top universities, corporate conferences, Cape Town & Johannesburg stays.'],
+                        ['slug' => 'botswana-lodges', 'media_key' => 'bb_home_dest_botswana', 'name' => 'Botswana Lodges', 'tag' => 'Safari & Heritage', 'accent' => 'orange', 'icon' => 'fa-binoculars', 'desc' => 'Okavango Delta, Chobe, Maun and Gaborone lodges with verified local safari operators.'],
                     ];
                 @endphp
                 @foreach ($bbDestinations as $dest)
+                    @php $destImg = \App\Http\Controllers\Admin\HomeMediaController::resolveImage($dest['media_key']); @endphp
                     <div class="col-xl-3 col-md-6">
-                        <a href="{{ route('front.tourbooking.services', ['search' => $dest['name']]) }}" class="bb-dest-card bb-accent-top-{{ $dest['accent'] }}">
-                            <div class="bb-dest-icon bb-icon-{{ $dest['accent'] }}">
-                                <i class="fa-solid {{ $dest['icon'] }}"></i>
+                        <a href="{{ route('beyondborders.destinations.show', $dest['slug']) }}" class="bb-dest-card bb-card-with-hero bb-accent-top-{{ $dest['accent'] }}">
+                            <div class="bb-card-hero-media">
+                                <img src="{{ asset($destImg) }}" alt="{{ $dest['name'] }}" loading="lazy">
+                                <span class="bb-card-hero-scrim"></span>
+                                <span class="bb-floating-icon bb-float-{{ $dest['accent'] }}">
+                                    <i class="fa-solid {{ $dest['icon'] }}"></i>
+                                </span>
                             </div>
-                            <span class="bb-dest-tag">{{ $dest['tag'] }}</span>
-                            <h3 class="bb-dest-title">{{ $dest['name'] }}</h3>
-                            <p class="bb-dest-desc">{{ $dest['desc'] }}</p>
-                            <span class="bb-card-cta">Explore {{ $dest['name'] }} <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                            <div class="bb-card-hero-body">
+                                <span class="bb-dest-tag mt-0">{{ $dest['tag'] }}</span>
+                                <h3 class="bb-dest-title">{{ $dest['name'] }}</h3>
+                                <p class="bb-dest-desc">{{ $dest['desc'] }}</p>
+                                <span class="bb-card-cta">Explore {{ $dest['name'] }} <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                            </div>
                         </a>
                     </div>
                 @endforeach
@@ -102,14 +109,16 @@
             @php
                 $pillars = [
                     [
+                        'media_key' => 'bb_home_pillar_leisure',
                         'title' => 'Leisure Travel',
                         'tagline' => 'Discover. Experience. Remember.',
                         'accent' => 'sky',
                         'icon' => 'fa-sun',
                         'items' => ['Accommodation & Resorts', 'Flights & Airport Transfers', 'Car Rentals & Local Transport', 'Guided Tours & Excursions'],
-                        'url' => route('front.tourbooking.services', ['search' => 'leisure']),
+                        'url' => route('beyondborders.services.show', 'hotels'),
                     ],
                     [
+                        'media_key' => 'bb_home_pillar_corporate',
                         'title' => 'Corporate Travel',
                         'tagline' => 'One Portal for Your Company.',
                         'accent' => 'blue',
@@ -118,38 +127,49 @@
                         'url' => route('beyondborders.corporate'),
                     ],
                     [
+                        'media_key' => 'bb_home_pillar_investment',
                         'title' => 'Investment Travel',
                         'tagline' => 'Discover. Learn. Build.',
                         'accent' => 'purple',
                         'icon' => 'fa-industry',
                         'items' => ['Factory & Production Visits', 'Trade Exhibitions & Tech Hubs', 'Business & Industry Tours', 'Supplier & Market Discovery'],
-                        'url' => route('front.tourbooking.services', ['search' => 'investment']),
+                        'url' => route('beyondborders.services.show', 'investment-trips'),
                     ],
                     [
+                        'media_key' => 'bb_home_pillar_sports',
                         'title' => 'Sports Travel',
                         'tagline' => 'One Platform for the Team.',
                         'accent' => 'orange',
                         'icon' => 'fa-trophy',
                         'items' => ['Team & Training Camp Stays', 'Group Transport & Flights', 'Tournament & Match Logistics', 'Meal Plans & Roster Profiles'],
-                        'url' => route('front.tourbooking.services', ['search' => 'sports']),
+                        'url' => route('beyondborders.services.show', 'safari-tours'),
                     ],
                 ];
             @endphp
             <div class="row g-4">
                 @foreach ($pillars as $p)
+                    @php $pillarImg = \App\Http\Controllers\Admin\HomeMediaController::resolveImage($p['media_key']); @endphp
                     <div class="col-xl-3 col-md-6">
-                        <div class="bb-pillar-card bb-accent-top-{{ $p['accent'] }}">
-                            <div class="bb-pillar-head">
-                                <span class="bb-dest-icon bb-icon-{{ $p['accent'] }} mb-3"><i class="fa-solid {{ $p['icon'] }}"></i></span>
-                                <h3 class="bb-pillar-title">{{ $p['title'] }}</h3>
-                                <p class="bb-pillar-tagline">{{ $p['tagline'] }}</p>
+                        <div class="bb-pillar-card bb-card-with-hero bb-accent-top-{{ $p['accent'] }}">
+                            <div class="bb-card-hero-media">
+                                <img src="{{ asset($pillarImg) }}" alt="{{ $p['title'] }}" loading="lazy">
+                                <span class="bb-card-hero-scrim"></span>
+                                <span class="bb-floating-icon bb-float-{{ $p['accent'] }}">
+                                    <i class="fa-solid {{ $p['icon'] }}"></i>
+                                </span>
                             </div>
-                            <ul class="bb-pillar-list">
-                                @foreach ($p['items'] as $item)
-                                    <li><i class="fa-solid fa-circle-check"></i> {{ $item }}</li>
-                                @endforeach
-                            </ul>
-                            <a href="{{ $p['url'] }}" class="bb-pillar-link">Explore {{ $p['title'] }} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                            <div class="bb-card-hero-body">
+                                <div class="bb-pillar-head">
+                                    <h3 class="bb-pillar-title mt-0">{{ $p['title'] }}</h3>
+                                    <p class="bb-pillar-tagline">{{ $p['tagline'] }}</p>
+                                </div>
+                                <ul class="bb-pillar-list">
+                                    @foreach ($p['items'] as $item)
+                                        <li><i class="fa-solid fa-circle-check"></i> {{ $item }}</li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ $p['url'] }}" class="bb-pillar-link">Explore {{ $p['title'] }} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                            </div>
                         </div>
                     </div>
                 @endforeach
