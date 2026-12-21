@@ -160,16 +160,18 @@ class BeyondBordersController extends Controller
         ]);
 
         try {
-            // Olympus Pay API v1 POST /payouts expects MAJOR-unit decimal amounts
+            // Olympus Pay API v1 POST /payouts (gateway converts minor int -> major decimal per spec)
             $gateway = app(\App\Services\FinancialGateway\OlympusPayGateway::class);
-            $resp = $gateway->createPayout([
-                'amount' => $amountMajor,
-                'currency' => 'BWP',
-                'channel' => 'mobile_money',
-                'provider' => $validated['provider'],
-                'recipient' => $normalized,
-                'reference' => $reference,
-            ], $idempotencyKey);
+            $resp = $gateway->createPayout(
+                $amountMinor,
+                'BWP',
+                $validated['provider'],
+                $idempotencyKey,
+                [
+                    'recipient' => $normalized,
+                    'reference' => $reference,
+                ]
+            );
 
             DB::table('bb_mobile_money_transfers')->where('id', $transferId)->update([
                 'olympus_payout_id' => $resp['id'] ?? null,
