@@ -164,3 +164,41 @@ gcloud run services update-traffic beyond-borders-pwa-staging \
 * **Sitewide Brand & Seeded Images:** Stored in `public/uploads/{brand,home,custom-images,website-images}`, tracked in Git, and baked directly into every Cloud Run container image via `.gcloudignore`.
 * **Runtime Uploads (Super Admin / Merchant Invoices):** Because Cloud Run containers are stateless (their local filesystem resets when a container scales down or redeploys), production runtime uploads (invoices, eKYC refs, newly uploaded Super Admin media) are targeted for your dedicated GCS buckets (`bb-public-media-staging` and `bb-private-docs-staging`).
 * **Email Hosting:** Your existing mail server continues hosting `info@`, `sales@`, `operations@`, `support@`, and `admin@beyondbordersite.com`. Laravel sends transactional compliance emails from Cloud Run over authenticated TLS SMTP using `bb-staging-mail-password` in Secret Manager.
+
+---
+
+## 6. Monthly Cost Projections & Active Budget Alerts (`africa-south1`)
+
+### Active GCP Billing Budget Alert
+* **Billing Account:** `01F60F-DB5B6F-0D6588` (scoped to `project-34d71bda-4ed2-45f8-835` / `68111330043`)
+* **Budget ID:** `34b437ea-23d7-427e-b56b-25d1e9be6019`
+* **Monthly Cap:** **$150 USD / month**
+* **Alert Triggers:** **50% ($75)**, **75% ($112.50)**, **90% ($135)**, **100% ($150)** actual spend, plus **100% forecasted spend**
+
+### Optimized Staging Monthly Cost Estimate vs. $300 GCP Credits
+| GCP Service | Optimized Staging Spec | Est. Monthly Cost (USD) |
+|---|---|---:|
+| **Cloud SQL MySQL 8** | `db-g1-small` (shared vCPU, 1.7 GB RAM, 20 GB PD-SSD, Zonal, 14-day backups) | $30 – $35 |
+| **Cloud NAT + Static IP** | `bb-staging-nat` + Static IP `34.35.68.92` (Olympus Pay allowlist) | $35 – $40 |
+| **Cloud Run** | `beyond-borders-pwa-staging` (1 vCPU, 1 GiB RAM, `min=0`, `max=5`) | $0 – $5 |
+| **Artifact Registry** | `beyond-borders` repo with automated cleanup policy (keeps latest 5 images) | ~$0.50 |
+| **Cloud Build** | 120 free build-minutes/day | $0 |
+| **Secret Manager, GCS & Logs** | 6 secrets, 2 buckets, <50 GiB Cloud Logging | $1 – $3 |
+| **TOTAL (Optimized Staging)** | | **~$67 – $84 / month** |
+| **$300 GCP Credit Runway** | | **~3.5 – 4.5 months** |
+
+*(Downsizing Cloud SQL from `db-custom-2-7680` to `db-g1-small` saves ~$95/month during staging without losing any data or private-VPC security controls.)*
+
+---
+
+## 7. Cost-Effective Regional Scaling Plan (Botswana → SADC → Pan-Africa & Dubai)
+
+Because **`africa-south1` (Johannesburg)** sits ~15–25 ms from Gaborone and serves all of SADC cleanly, Beyond Borders scales **vertically + with global edge caching first** before adding multi-region compute (avoiding premature multi-region database replication costs):
+
+| Growth Stage | Target Footprint & Load | Infrastructure Configuration | Est. Monthly Cost (USD) |
+|---|---|---|---:|
+| **Stage 1: Staging & Pilot** *(Active)* | 0 – 2,000 MAU (Botswana) | `africa-south1` · Cloud Run `min=0, max=5` · Cloud SQL `db-g1-small` (Zonal) · Cloud NAT (`34.35.68.92`) · Artifact Registry 5-image retention | **$65 – $85** |
+| **Stage 2: Production Launch** | 2,000 – 25,000 MAU (Botswana, SA, SADC) | `africa-south1` · Cloud Run `min=1, max=15` (zero cold starts) · Cloud SQL `db-custom-2-7680` **Regional HA** + PITR backups · **Global HTTPS Load Balancer + Cloud CDN + Cloud Armor WAF** (caches PWA assets at Johannesburg, Cape Town, Nairobi & Dubai edge PoPs — cuts Cloud Run hits by ~70%) | **$240 – $340** *(within $200–$400 target)* |
+| **Stage 3: Regional Growth** | 25,000 – 150,000 MAU (SADC + East Africa + Dubai corridor) | Single primary Cloud SQL in `africa-south1` + 1 **Read Replica** for dashboards/reconciliation · **Cloud Memorystore (Redis)** for Laravel sessions/cache/queues · Media uploads served from GCS + Cloud CDN | **$450 – $700** |
+| **Stage 4: Multi-Region Scale** | 150,000+ MAU (Pan-Africa + International) | Add second stateless Cloud Run service in `me-central1` (Doha) or `europe-west1` behind the same Global Load Balancer + Cloud Armor to route international travelers to the nearest compute node while preserving single-ledger integrity | **$800 – $1,300+** |
+
