@@ -1,0 +1,17 @@
+# Explicit Cloud Build upload rules for Beyond Borders PWA (africa-south1)
+# Ensures all public/uploads/{brand,home,custom-images,website-images} are bundled into the image.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*.php
+tests/
+.DS_Store
+docker-compose.yml

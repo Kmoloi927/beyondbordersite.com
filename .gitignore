@@ -4,6 +4,9 @@ vendor/srmklive/paypal/tests/Mocks/samples/
 /public/storage
 /public/uploads/*
 !/public/uploads/brand/
+!/public/uploads/home/
+!/public/uploads/custom-images/
+!/public/uploads/website-images/
 .DS_Store
 /public/vendor
 /public/mix-manifest.json

@@ -39,8 +39,8 @@ COPY --from=frontend /app/public/build /var/www/html/public/build
 RUN rm -f bootstrap/cache/*.php \
     && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan package:discover --ansi \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache /run/nginx \
-    && chown -R www-data:www-data storage bootstrap/cache
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache public/uploads/home /run/nginx \
+    && chown -R www-data:www-data storage bootstrap/cache public/uploads
 
 COPY docker/nginx/default.conf /etc/nginx/http.d/default.conf
 COPY docker/php/production.ini /usr/local/etc/php/conf.d/99-production.ini
