@@ -34,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (app()->environment(['staging', 'production']) || str_starts_with((string) config('app.url'), 'https://')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');
+        }
+
         try {
             $setting = Cache::rememberForever('setting', function () {
                 $setting_data = GlobalSetting::get();
