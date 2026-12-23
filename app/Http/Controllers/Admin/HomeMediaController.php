@@ -21,12 +21,12 @@ class HomeMediaController extends Controller
             'bb_home_dest_zanzibar' => [
                 'group' => 'Discover Curated Destinations',
                 'label' => 'Zanzibar Card Image',
-                'default' => 'uploads/home/dest-zanzibar.jpg',
+                'default' => 'uploads/home/zanzibar.jpg',
             ],
             'bb_home_dest_south_africa' => [
                 'group' => 'Discover Curated Destinations',
                 'label' => 'South Africa Card Image',
-                'default' => 'uploads/home/dest-south-africa.jpg',
+                'default' => 'uploads/home/south-africa.jpg',
             ],
             'bb_home_dest_botswana' => [
                 'group' => 'Discover Curated Destinations',

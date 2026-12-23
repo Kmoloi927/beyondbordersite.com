@@ -872,24 +872,28 @@ footer .tg-footer-copyright a {
 }
 
 
-/* Mobile App Bar Icon Spacing: 5px right of Hamburger, 5px between Login & Hamburger, 5px between Login & Cart */
+/* Mobile App Bar & Sticky Header Icon Spacing (+5px extra breathing room between icons) */
 @media (max-width: 1199.98px) {
-  .tg-header__area .tg-menu-right-action {
-    gap: 5px !important;
+  .tg-header__area .tg-menu-right-action,
+  .tg-header__area.header-sticky .tg-menu-right-action {
+    gap: 10px !important;
     padding-right: 0 !important;
   }
 
-  .tg-header__area .tg-header-cart {
+  .tg-header__area .tg-header-cart,
+  .tg-header__area.header-sticky .tg-header-cart {
     margin-right: 5px !important;
   }
 
-  .tg-header__area .tg-header-btn {
+  .tg-header__area .tg-header-btn,
+  .tg-header__area.header-sticky .tg-header-btn {
     margin-left: 0 !important;
     margin-right: 5px !important;
   }
 
-  .tg-header__area .tg-header-menu-bar {
+  .tg-header__area .tg-header-menu-bar,
+  .tg-header__area.header-sticky .tg-header-menu-bar {
     margin-left: 0 !important;
-    padding-right: 5px !important;
+    padding-right: 10px !important;
   }
 }

@@ -1134,6 +1134,8 @@ table.dataTable thead th,
   body#crancy-dark-light header.crancy-header .crancy-header__middle {
     width: 100% !important;
     height: 92px !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -1143,12 +1145,15 @@ table.dataTable thead th,
   body#crancy-dark-light .bb-admin-topbar-brand {
     width: 264px !important;
     min-width: 264px !important;
+    max-width: 264px !important;
+    box-sizing: border-box !important;
     height: 92px !important;
+    margin: 0 !important;
     padding: 0 18px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.18) !important;
     flex-shrink: 0 !important;
   }
 

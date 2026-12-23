@@ -33,7 +33,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'sky',
                 'icon' => 'fa-umbrella-beach',
                 'search_term' => 'Zanzibar',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-27-08-11-29-5527.webp',
+                'placeholder_image' => 'uploads/home/zanzibar.jpg',
                 'overview' => 'Unwind across Nungwi, Kendwa, Paje, and historic Stone Town with vetted beachfront resorts, spice farm tours, dhow sunset cruises, and coordinated flights from Gaborone and Johannesburg.',
                 'highlights' => [
                     'Curated Beachfront Resorts & Boutique Eco-Lodges',
@@ -49,7 +49,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'purple',
                 'icon' => 'fa-earth-africa',
                 'search_term' => 'South Africa',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-27-08-26-37-7830.webp',
+                'placeholder_image' => 'uploads/home/south-africa.jpg',
                 'overview' => 'From Johannesburg, Pretoria, and Sandton corporate & medical corridors to Cape Town and Durban leisure escapes, Beyond Borders coordinates accommodation, hospital proximity stays, university tours, and executive transfers.',
                 'highlights' => [
                     'Medical Travel Stays Near Leading Specialist Hospitals',

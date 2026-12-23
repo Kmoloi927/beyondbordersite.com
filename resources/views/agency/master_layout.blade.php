@@ -136,8 +136,8 @@
                                                     <div class="crancy-header__single">
                                                         <a href="{{ route('agency.edit-profile') }}">
                                                             <div class="crancy-header__author-img"><img
-                                                                    src="{{ asset($auth_user->image) }}"
-                                                                    alt="#"></div>
+                                                                    src="{{ !empty($auth_user->image) ? asset($auth_user->image) : asset($general_setting->default_avatar ?: 'uploads/brand/pwa-icon-192.png') }}"
+                                                                    alt="{{ $auth_user->name ?? 'Merchant' }}"></div>
                                                         </a>
                                                         <!-- crancy Profile Hover -->
 
@@ -302,6 +302,28 @@
                     window.location = `{{ route('user.dashboard') }}`
 
                 })
+
+                $('.crancy-smenu a[data-bs-toggle="collapse"]').on('click', function(e) {
+                    var targetSelector = $(this).attr('data-bs-target') || $(this).attr('href');
+                    if (!targetSelector || targetSelector === '#!' || targetSelector === '#') return;
+                    var $target = $(targetSelector);
+                    if (!$target.length) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    var isOpen = $target.hasClass('show');
+                    $('.crancy-smenu .crancy__dropdown.show').not($target).each(function() {
+                        $(this).slideUp(200).removeClass('show');
+                        var id = '#' + $(this).attr('id');
+                        $('.crancy-smenu a[data-bs-target="' + id + '"]').addClass('collapsed').attr('aria-expanded', 'false');
+                    });
+                    if (isOpen) {
+                        $target.slideUp(200).removeClass('show');
+                        $(this).addClass('collapsed').attr('aria-expanded', 'false');
+                    } else {
+                        $target.addClass('show').hide().slideDown(220);
+                        $(this).removeClass('collapsed').attr('aria-expanded', 'true');
+                    }
+                });
 
             });
         })(jQuery);
