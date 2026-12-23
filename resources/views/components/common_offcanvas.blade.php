@@ -14,11 +14,12 @@
             </div>
             <div class="contact-list mb-30">
                 <h4>{{ __('translate.Phone Number') }}</h4>
-                <p><a href="tel:{{ preg_replace('/\s+/', '', $footer->phone ?? '+26774412898') }}">{{ $footer->phone ?? '+26774412898' }}</a></p>
+                @php $bbPhone = !empty($footer->phone) ? $footer->phone : '+267 744 12898'; @endphp
+                <p><a href="tel:{{ preg_replace('/\s+/', '', $bbPhone) }}" style="color:#1B164F !important;font-weight:600;text-decoration:none;">{{ $bbPhone }}</a></p>
             </div>
             <div class="contact-list mb-30">
                 <h4>{{ __('translate.Email Address') }}</h4>
-                <p><a href="mailto:sales@beyondbordersite.com">sales@beyondbordersite.com</a></p>
+                <p><a href="mailto:sales@beyondbordersite.com" style="color:#1B164F !important;font-weight:600;text-decoration:none;">sales@beyondbordersite.com</a></p>
             </div>
         </div>
         <div class="offCanvas__social-icon mt-30">

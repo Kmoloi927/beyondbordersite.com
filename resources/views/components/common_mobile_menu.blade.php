@@ -29,19 +29,20 @@
         </div>
 
         <div class="bb-mobile-drawer-contacts px-4 py-3 mt-2" style="border-top: 1px solid rgba(45,38,119,0.12); background: #f8f9fd;">
+            @php $bbMobilePhone = !empty($footer->phone) ? $footer->phone : '+267 744 12898'; @endphp
             <div class="text-uppercase fw-bold mb-2" style="font-size:11px;letter-spacing:.08em;color:#4CAEE3;">Contact Beyond Borders</div>
             <div class="d-flex flex-column gap-2" style="font-size:13.5px;color:#1B164F;">
-                <a href="tel:{{ preg_replace('/\s+/', '', $footer->phone ?? '+26774412898') }}" class="d-flex align-items-center gap-2 text-decoration-none" style="color:#1B164F;">
+                <a href="tel:{{ preg_replace('/\s+/', '', $bbMobilePhone) }}" class="d-flex align-items-center gap-2 text-decoration-none" style="color:#1B164F !important;font-weight:600;">
                     <i class="fa-solid fa-phone" style="color:#F58220;width:16px;"></i>
-                    <span>{{ $footer->phone ?? '+26774412898' }}</span>
+                    <span style="color:#1B164F !important;">{{ $bbMobilePhone }}</span>
                 </a>
-                <a href="mailto:sales@beyondbordersite.com" class="d-flex align-items-center gap-2 text-decoration-none" style="color:#1B164F;">
+                <a href="mailto:sales@beyondbordersite.com" class="d-flex align-items-center gap-2 text-decoration-none" style="color:#1B164F !important;font-weight:600;">
                     <i class="fa-solid fa-envelope" style="color:#D62884;width:16px;"></i>
-                    <span>sales@beyondbordersite.com</span>
+                    <span style="color:#1B164F !important;">sales@beyondbordersite.com</span>
                 </a>
                 <div class="d-flex align-items-start gap-2" style="color:#5A6075;font-size:12.5px;line-height:1.45;">
                     <i class="fa-solid fa-location-dot mt-1" style="color:#2D2677;width:16px;"></i>
-                    <span>{{ $footer->address ?? 'iTowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone' }}</span>
+                    <span>{{ !empty($footer->address) ? $footer->address : 'iTowers, CBD, Lot 54368, Inno Spaces Offices, Gaborone' }}</span>
                 </div>
             </div>
         </div>
