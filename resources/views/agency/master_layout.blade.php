@@ -83,6 +83,12 @@
                                     </span>
                                 </div>
 
+                                <div class="bb-admin-topbar-brand d-none d-xl-flex align-items-center">
+                                    <a href="{{ route('agency.dashboard') }}" class="bb-admin-topbar-logo-link">
+                                        <img src="{{ asset('uploads/brand/logo-agency-white.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-white.png')) }}" alt="Beyond Borders">
+                                    </a>
+                                </div>
+
                                 <div class="crancy-header__heading">
                                     @yield('body-header')
 

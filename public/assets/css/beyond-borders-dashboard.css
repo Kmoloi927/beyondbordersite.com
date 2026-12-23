@@ -1098,3 +1098,166 @@ table.dataTable thead th,
     margin: 12px !important;
   }
 }
+
+
+/* ==========================================================================
+   Full-Width Admin Top App Bar (Logo on Left) + Sidebar Below + Compact Single-Line Accordion Tabs
+   ========================================================================== */
+@media (min-width: 1200px) {
+  body#crancy-dark-light header.crancy-header,
+  body#crancy-dark-light header.crancy-header.crancy-close {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    z-index: 1040 !important;
+    background-color: #2D2677 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    padding: 0 24px 0 0 !important;
+  }
+
+  body#crancy-dark-light header.crancy-header .container,
+  body#crancy-dark-light header.crancy-header .row,
+  body#crancy-dark-light header.crancy-header .col-12,
+  body#crancy-dark-light header.crancy-header .crancy-header__inner {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 92px !important;
+    min-height: 92px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body#crancy-dark-light header.crancy-header .crancy-header__middle {
+    width: 100% !important;
+    height: 92px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  body#crancy-dark-light .bb-admin-topbar-brand {
+    width: 264px !important;
+    min-width: 264px !important;
+    height: 92px !important;
+    padding: 0 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    flex-shrink: 0 !important;
+  }
+
+  body#crancy-dark-light .bb-admin-topbar-logo-link img {
+    width: 196px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 68px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  body#crancy-dark-light header.crancy-header .crancy-header__heading {
+    flex: 1 1 auto !important;
+    padding-left: 16px !important;
+  }
+
+  /* Sidebar docks cleanly below the full-width 92px top app bar */
+  body#crancy-dark-light .crancy-smenu,
+  body#crancy-dark-light .crancy-smenu.crancy-close {
+    top: 92px !important;
+    height: calc(100vh - 92px) !important;
+    min-height: calc(100vh - 92px) !important;
+    z-index: 1030 !important;
+  }
+
+  body#crancy-dark-light .crancy-smenu .admin-menu {
+    height: calc(100vh - 92px) !important;
+    min-height: calc(100vh - 92px) !important;
+  }
+
+  /* Hide duplicate sidebar logo on desktop since logo now lives in the full-width top app bar */
+  body#crancy-dark-light .crancy-smenu .logo {
+    display: none !important;
+  }
+
+  body#crancy-dark-light .crancy-adashboard,
+  body#crancy-dark-light .crancy-adashboard.crancy-close {
+    padding-top: 108px !important;
+  }
+}
+
+/* Compact Single-Line Settings Tabs with 3px Gap & Smooth Accordion Submenus */
+.crancy-smenu .menu-bar__one > li {
+  margin-bottom: 3px !important;
+}
+
+.crancy-smenu .menu-bar__one > li > a {
+  padding: 7px 11px !important;
+  min-height: 35px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 8px !important;
+}
+
+.crancy-smenu .menu-bar__text {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.crancy-smenu .crancy-menu-icon {
+  flex-shrink: 0 !important;
+  width: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.crancy-smenu .crancy-menu-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.crancy-smenu .menu-bar__name {
+  font-size: 12.5px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.crancy-smenu .crancy__dropdown {
+  margin-top: 2px !important;
+  margin-bottom: 4px !important;
+  padding: 4px 0 4px 10px !important;
+  border-left: 2px solid rgba(245, 130, 32, 0.55) !important;
+  margin-left: 14px !important;
+}
+
+.crancy-smenu .crancy__dropdown.show {
+  display: block !important;
+  height: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.crancy-smenu .crancy__dropdown .menu-bar__one li {
+  margin-bottom: 3px !important;
+}
+
+.crancy-smenu .crancy__dropdown .menu-bar__one li a {
+  padding: 6px 10px !important;
+  min-height: 30px !important;
+}
+
+.crancy-smenu .crancy__dropdown .menu-bar__name {
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}

@@ -84,6 +84,12 @@
                                     </span>
                                 </div>
 
+                                <div class="bb-admin-topbar-brand d-none d-xl-flex align-items-center">
+                                    <a href="{{ route('admin.dashboard') }}" class="bb-admin-topbar-logo-link">
+                                        <img src="{{ asset('uploads/brand/logo-agency-white.png') }}?v={{ filemtime(public_path('uploads/brand/logo-agency-white.png')) }}" alt="Beyond Borders">
+                                    </a>
+                                </div>
+
                                 <div class="crancy-header__heading">
                                     @yield('body-header')
 
@@ -309,6 +315,33 @@
                 }
 
                 $('#dataTable').DataTable();
+
+                // Admin Sidebar Accordion: expand clicked submenu downward & collapse sibling submenus
+                $('.crancy-smenu a[data-bs-toggle="collapse"]').on('click', function(e) {
+                    var targetSelector = $(this).attr('data-bs-target') || $(this).attr('href');
+                    if (!targetSelector || targetSelector === '#!' || targetSelector === '#') return;
+                    var $target = $(targetSelector);
+                    if (!$target.length) return;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+
+                    var isOpen = $target.hasClass('show');
+
+                    // Close all other open dropdowns in the sidebar (accordion behavior)
+                    $('.crancy-smenu .crancy__dropdown.show').not($target).each(function() {
+                        $(this).slideUp(200).removeClass('show');
+                        var id = '#' + $(this).attr('id');
+                        $('.crancy-smenu a[data-bs-target="' + id + '"]').addClass('collapsed').attr('aria-expanded', 'false');
+                    });
+
+                    if (isOpen) {
+                        $target.slideUp(200).removeClass('show');
+                        $(this).addClass('collapsed').attr('aria-expanded', 'false');
+                    } else {
+                        $target.addClass('show').hide().slideDown(220);
+                        $(this).removeClass('collapsed').attr('aria-expanded', 'true');
+                    }
+                });
             });
         })(jQuery);
     </script>

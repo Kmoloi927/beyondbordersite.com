@@ -37,7 +37,7 @@
                     <div class="col-xl-3 col-md-6">
                         <a href="{{ route('beyondborders.destinations.show', $dest['slug']) }}" class="bb-dest-card bb-card-with-hero bb-accent-top-{{ $dest['accent'] }}">
                             <div class="bb-card-hero-media">
-                                <img src="{{ asset($destImg) }}" alt="{{ $dest['name'] }}" loading="lazy">
+                                <img src="{{ asset($destImg) }}?v={{ @filemtime(public_path($destImg)) ?: 1 }}" alt="{{ $dest['name'] }}" loading="lazy">
                                 <span class="bb-card-hero-scrim"></span>
                                 <span class="bb-floating-icon bb-float-{{ $dest['accent'] }}">
                                     <i class="fa-solid {{ $dest['icon'] }}"></i>
@@ -152,7 +152,7 @@
                     <div class="col-xl-3 col-md-6">
                         <div class="bb-pillar-card bb-card-with-hero bb-accent-top-{{ $p['accent'] }}">
                             <div class="bb-card-hero-media">
-                                <img src="{{ asset($pillarImg) }}" alt="{{ $p['title'] }}" loading="lazy">
+                                <img src="{{ asset($pillarImg) }}?v={{ @filemtime(public_path($pillarImg)) ?: 1 }}" alt="{{ $p['title'] }}" loading="lazy">
                                 <span class="bb-card-hero-scrim"></span>
                                 <span class="bb-floating-icon bb-float-{{ $p['accent'] }}">
                                     <i class="fa-solid {{ $p['icon'] }}"></i>

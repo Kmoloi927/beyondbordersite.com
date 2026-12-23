@@ -16,7 +16,7 @@ class HomeMediaController extends Controller
             'bb_home_dest_dubai' => [
                 'group' => 'Discover Curated Destinations',
                 'label' => 'Dubai Card Image',
-                'default' => 'uploads/home/dest-dubai.jpg',
+                'default' => 'uploads/home/dubai.jpeg',
             ],
             'bb_home_dest_zanzibar' => [
                 'group' => 'Discover Curated Destinations',
@@ -31,7 +31,7 @@ class HomeMediaController extends Controller
             'bb_home_dest_botswana' => [
                 'group' => 'Discover Curated Destinations',
                 'label' => 'Botswana Lodges Card Image',
-                'default' => 'uploads/home/dest-botswana.jpg',
+                'default' => 'uploads/home/botswana-lodges.jpg',
             ],
             'bb_home_pillar_leisure' => [
                 'group' => 'Packages Designed Around Why You Travel',
@@ -51,7 +51,7 @@ class HomeMediaController extends Controller
             'bb_home_pillar_sports' => [
                 'group' => 'Packages Designed Around Why You Travel',
                 'label' => 'Sports Travel Card Image',
-                'default' => 'uploads/home/pillar-sports.jpg',
+                'default' => 'uploads/home/sport-travel.jpg',
             ],
         ];
     }
