@@ -208,18 +208,20 @@
             </div>
 
             {{-- Wallets & Referrals Highlight Bar --}}
-            <div class="bb-wallet-strip mt-5">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-8">
-                        <h3 class="text-white fw-bold mb-2">Three Smart Wallets. One Permanent Profile.</h3>
-                        <p class="text-white-50 mb-0">
-                            Manage your <strong class="text-white">Deposit Wallet</strong>, <strong class="text-white">Rewards Wallet</strong> and <strong class="text-white">Travel Card Wallet</strong> from a single dashboard — and share your personal QR code to earn rewards whenever referred members complete qualifying bookings.
-                        </p>
-                    </div>
-                    <div class="col-lg-4 text-lg-end">
-                        <a href="{{ route('beyondborders.join') }}" class="bb-pill-btn bb-pill-orange">
-                            <i class="fa-solid fa-wallet me-2"></i> Open Your Member Wallet
-                        </a>
+            <div style="padding-top: 15px;">
+                <div class="bb-wallet-strip mt-5">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <h3 class="text-white fw-bold mb-2">Three Smart Wallets. One Permanent Profile.</h3>
+                            <p class="text-white-50 mb-0">
+                                Manage your <strong class="text-white">Deposit Wallet</strong>, <strong class="text-white">Rewards Wallet</strong> and <strong class="text-white">Travel Card Wallet</strong> from a single dashboard — and share your personal QR code to earn rewards whenever referred members complete qualifying bookings.
+                            </p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <a href="{{ route('beyondborders.join') }}" class="bb-pill-btn bb-pill-orange">
+                                <i class="fa-solid fa-wallet me-2"></i> Open Your Member Wallet
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
