@@ -566,7 +566,7 @@ footer .tg-footer-copyright a {
 
 .bb-section { padding: 84px 0; }
 .bb-bg-white { background: #ffffff; }
-.bb-bg-tint  { background: #F6F8FC; }
+.bb-bg-tint  { background: rgba(45, 38, 119, 0.13); }
 
 .bb-eyebrow {
   display: inline-block;

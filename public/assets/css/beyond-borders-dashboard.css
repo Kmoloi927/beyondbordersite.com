@@ -1241,9 +1241,13 @@ table.dataTable thead th,
 .crancy-smenu .crancy__dropdown {
   margin-top: 2px !important;
   margin-bottom: 4px !important;
-  padding: 4px 0 4px 10px !important;
-  border-left: 2px solid rgba(245, 130, 32, 0.55) !important;
-  margin-left: 14px !important;
+  padding: 4px 0 4px 14px !important;
+  border-left: none !important;
+  margin-left: 0 !important;
+}
+
+.crancy-smenu .crancy__dropdown:not(.show) {
+  display: none;
 }
 
 .crancy-smenu .crancy__dropdown.show {
