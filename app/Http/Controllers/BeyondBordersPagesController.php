@@ -17,7 +17,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'blue',
                 'icon' => 'fa-city',
                 'search_term' => 'Dubai',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-05-19-03-49-22-7981.webp',
+                'placeholder_image' => 'uploads/home/dubai.jpeg',
                 'overview' => 'Experience Dubai through Beyond Borders Travel Agency — combining five-star hospitality, corporate executive stays, international trade exhibitions, and curated investment discovery tours protected by your permanent digital profile.',
                 'highlights' => [
                     'Verified 4- & 5-Star Hotels, Serviced Residences & Airport Transfers',
@@ -65,7 +65,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'orange',
                 'icon' => 'fa-binoculars',
                 'search_term' => 'Botswana',
-                'placeholder_image' => 'uploads/custom-images/destination-2025-08-17-09-40-05-1795.jpg',
+                'placeholder_image' => 'uploads/home/botswana-lodges.jpg',
                 'overview' => 'Discover Botswana’s iconic wilderness and premier urban hospitality — from Okavango Delta mokoro expeditions and Chobe River lodges to Gaborone business hotels and verified local safari operators.',
                 'highlights' => [
                     'Okavango Delta, Chobe National Park & Moremi Luxury Safari Lodges',
@@ -87,7 +87,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'blue',
                 'icon' => 'fa-hotel',
                 'search_term' => 'Hotel',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-03-40-2989.webp',
+                'placeholder_image' => 'uploads/home/hotels-lodge-suite.jpg',
                 'overview' => 'Book vetted accommodation across Botswana, South Africa, Zanzibar, Dubai, and global corridors with auto-filled guest details from your permanent profile and transparent check-in verification.',
                 'features' => [
                     'Pre-vetted hotels, executive suites, guesthouses & wilderness lodges',
@@ -102,7 +102,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'sky',
                 'icon' => 'fa-car',
                 'search_term' => 'Car',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-05-59-8030.webp',
+                'placeholder_image' => 'uploads/home/car-rental.jpeg',
                 'overview' => 'Move smoothly from airport arrival to boardrooms, hospitals, or safari gates with verified car rental fleets, 4x4 safari vehicles, group coaches, and chauffeured executive transfers.',
                 'features' => [
                     'Airport meet-and-greet transfers in Gaborone, Johannesburg, Cape Town & Dubai',
@@ -117,7 +117,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'purple',
                 'icon' => 'fa-plane-departure',
                 'search_term' => 'Flight',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-07-45-1326.webp',
+                'placeholder_image' => 'uploads/home/flights.jpg',
                 'overview' => 'Coordinate regional SADC connections and international long-haul itineraries alongside your accommodation and ground transport — backed by one itinerary and one support desk.',
                 'features' => [
                     'Regional & international flight coordination for individuals, families & teams',
@@ -132,7 +132,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'orange',
                 'icon' => 'fa-heart-pulse',
                 'search_term' => 'Medical',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-09-41-6718.webp',
+                'placeholder_image' => 'uploads/home/medical-travel.jpg',
                 'overview' => 'Travel for specialist medical consultations, procedures, and post-treatment recovery with compassionate end-to-end logistics across South Africa and international medical hubs.',
                 'features' => [
                     'Accommodation positioned close to accredited specialist hospitals',
@@ -147,7 +147,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'blue',
                 'icon' => 'fa-graduation-cap',
                 'search_term' => 'Education',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-11-19-9717.webp',
+                'placeholder_image' => 'uploads/home/student.jpg',
                 'overview' => 'Supporting students, parents, and academic institutions with structured university campus visits, orientation travel, student flights, and safe transitional accommodation.',
                 'features' => [
                     'Campus tour itineraries across South Africa, UK, Dubai & regional hubs',
@@ -177,7 +177,7 @@ class BeyondBordersPagesController extends Controller
                 'accent' => 'orange',
                 'icon' => 'fa-compass',
                 'search_term' => 'Safari',
-                'placeholder_image' => 'uploads/custom-images/blog--2025-06-28-04-15-35-5852.webp',
+                'placeholder_image' => 'uploads/home/safari-tour.jpg',
                 'overview' => 'Explore Botswana’s iconic safaris, regional cultural excursions, and organized sports team tours — all managed through verified partners with transparent digital check-in.',
                 'features' => [
                     'Okavango Delta, Chobe, Kasane & Maun guided wildlife expeditions',
@@ -200,7 +200,9 @@ class BeyondBordersPagesController extends Controller
                 $name = strtolower((string) ($d->name ?? ''));
                 return str_contains($name, strtolower($item['search_term'])) || strtolower((string) ($d->slug ?? '')) === $slug;
             });
-            $item['image'] = ($match && !empty($match->image)) ? $match->image : $item['placeholder_image'];
+            $item['image'] = str_starts_with($item['placeholder_image'], 'uploads/home/')
+                ? $item['placeholder_image']
+                : (($match && !empty($match->image)) ? $match->image : $item['placeholder_image']);
             $item['db_id'] = $match->id ?? null;
         }
         unset($item);
@@ -222,7 +224,9 @@ class BeyondBordersPagesController extends Controller
             return str_contains($name, strtolower($destination['search_term'])) || strtolower((string) ($d->slug ?? '')) === $slug;
         });
 
-        $destination['image'] = ($match && !empty($match->image)) ? $match->image : $destination['placeholder_image'];
+        $destination['image'] = str_starts_with($destination['placeholder_image'], 'uploads/home/')
+            ? $destination['placeholder_image']
+            : (($match && !empty($match->image)) ? $match->image : $destination['placeholder_image']);
         $liveServices = $this->safeQueryServices($destination['search_term']);
 
         return view('beyondborders.pages.destination_show', compact('destination', 'slug', 'catalog', 'liveServices'));
