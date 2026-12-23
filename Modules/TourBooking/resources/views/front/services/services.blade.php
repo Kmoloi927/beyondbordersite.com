@@ -9,6 +9,22 @@
 @section('front-content')
     <!-- main-area -->
     <main>
+        <!-- Beyond Borders Compact Brand Header -->
+        <section style="background: linear-gradient(135deg, #1B164F 0%, #2D2677 68%, #4CAEE3 100%); padding: 122px 0 28px;">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 text-white">
+                    <div>
+                        <span class="bb-hero-badge mb-2">BEYOND BORDERS MARKETPLACE</span>
+                        <h1 class="text-white fw-bold mb-1" style="font-size: clamp(22px, 3.5vw, 30px);">Explore Verified Travel Services</h1>
+                    </div>
+                    <div class="small" style="color: rgba(255,255,255,0.86);">
+                        <a href="{{ route('home') }}" class="text-white text-decoration-none">Home</a>
+                        <span class="mx-2">/</span>
+                        <span>Services</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <div x-data="data">
 

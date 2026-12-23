@@ -12,6 +12,17 @@
 @section('front-content')
     <!-- main-area -->
     <main>
+        <!-- Beyond Borders Compact Brand Header -->
+        <section style="background: linear-gradient(135deg, #1B164F 0%, #2D2677 68%, #4CAEE3 100%); padding: 122px 0 26px;">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 text-white">
+                    <div>
+                        <span class="bb-hero-badge mb-2">VERIFIED TRAVEL SERVICE</span>
+                        <h1 class="text-white fw-bold mb-0" style="font-size: clamp(20px, 3.2vw, 28px);">{{ $service?->translation?->title ?? 'Service Details' }}</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- tg-breadcrumb-area-start -->
         <div class="tg-breadcrumb-list-2 mt-15">
